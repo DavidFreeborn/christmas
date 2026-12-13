@@ -118,6 +118,7 @@ h1 { font-weight: 400; }
   text-shadow: 3px 3px 0 #e5bd69;
 }
 .lede { margin-top: 21px; color: var(--pine); font-size: 17px; line-height: 1.5; }
+.event-name { white-space: nowrap; }
 .intro-art { width: 100%; max-height: 280px; object-fit: contain; }
 
 .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 36px; scroll-margin-top: 20px; }

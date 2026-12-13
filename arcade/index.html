@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" href="assets/cpl-pixel.png">
   <link rel="preload" href="assets/fonts/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261213-8">
-  <script src="arcade.js?v=20261213-8" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261213-9">
+  <script src="arcade.js?v=20261213-9" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Christmas Arcade | Computational Philosophy Lab">
   <meta property="og:description" content="From the CPL Christmas Hackathon 2026.">
@@ -30,7 +30,7 @@
       <a class="lab-brand" href="https://cpl.sites.northeastern.edu/" aria-label="Computational Philosophy Lab"><span class="logo-tile"><img src="assets/cpl-pixel.png" width="200" height="149" alt=""></span><span>Computational<br>Philosophy Lab</span></a>
       <nav aria-label="CPL links"><a href="https://cpl.sites.northeastern.edu/"><span>The Lab</span></a><a href="https://computationalphilosopher.substack.com/" aria-label="CPL blog"><span><span class="nav-prefix">CPL </span>blog</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1h7v7H9V4L3 10 1 8l6-5H4z" fill="currentColor"/></svg></a></nav>
       <div class="arcade-switches" aria-label="Arcade settings">
-        <button id="music-toggle" type="button" aria-label="Music" aria-pressed="true" title="Christmas music enabled"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor"/><path class="sound-waves" d="M14 6h2v8h-2M18 3h2v14h-2" fill="currentColor"/></svg><span>Music</span><span data-state aria-hidden="true">ON</span></button>
+        <button id="music-toggle" type="button" aria-label="Music" aria-pressed="false" title="Start Christmas music" data-playback="waiting"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor"/><path class="sound-waves" d="M14 6h2v8h-2M18 3h2v14h-2" fill="currentColor"/></svg><span>Music</span><span data-state aria-hidden="true">PLAY</span></button>
         <button id="motion-toggle" type="button" aria-label="Motion" aria-pressed="true" title="Pause snowfall and lights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 0h4v4h4v4h4v4h-4v4h-4v4H8v-4H4v-4H0V8h4V4h4z" fill="currentColor"/><path d="M8 6h4v8H8zM6 8h8v4H6z" fill="#0b1230"/></svg><span>Motion</span><span data-state aria-hidden="true">ON</span></button>
       </div>
     </div>
@@ -119,8 +119,9 @@
   </dialog>
 
   <footer class="footer"><p><a href="https://cpl.sites.northeastern.edu/">Computational Philosophy Lab</a><span aria-hidden="true"> · </span>Northeastern University London</p><p class="music-credit"><a href="https://timbeek.com/royalty-free-music/8bit-jingle-bells">8Bit Jingle Bells</a> by Tim Beek · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="assets/audio/CREDITS.md">Audio credits</a></p></footer>
+  <div class="arcade-bottom" aria-hidden="true"><div class="bulb-string bottom-lights" data-arcade-bulbs data-bulb-count="40"></div><div class="bottom-garland"></div></div>
   <p id="sound-status" class="sound-status" role="status" aria-live="polite"></p>
-  <audio id="arcade-music" loop preload="none"><source src="assets/audio/8bit-jingle-bells.mp3" type="audio/mpeg"></audio>
+  <audio id="arcade-music" loop preload="metadata"><source src="assets/audio/8bit-jingle-bells.mp3" type="audio/mpeg"></audio>
   <noscript><p class="no-script">Games work directly. Enable JavaScript for the music and snowfall controls.</p></noscript>
 </body>
 </html>

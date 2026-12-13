@@ -199,3 +199,24 @@ body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b3
  .arcade-canopy,.cabinet-bank .side-trim,.header-lights{display:none}
  .games{margin-top:12px}
 }
+
+/* A separate full-width festive closing border below the footer. */
+.arcade-bottom{position:relative;z-index:2;height:100px;width:100%;overflow:hidden;background:#0a1329;border-bottom:5px solid #a63a44;box-shadow:inset 0 -8px #11273b}
+.bottom-garland{position:absolute;inset:18px 0 5px;background:url("assets/arcade-garland.webp") center/240px 80px repeat-x;transform:scaleY(-1);pointer-events:none}
+.bottom-lights{position:absolute;left:0;right:0;top:1px;height:26px;z-index:2;border-color:#264c35}
+#music-toggle [data-state]{text-align:center;min-width:27px}
+#music-toggle[data-playback="waiting"]{border-color:var(--gold)}
+#music-toggle[data-playback="waiting"] [data-state]{color:var(--gold);font-size:13px}
+#music-toggle[data-playback="waiting"] .sound-waves{opacity:.6}
+#music-toggle[data-playback="loading"] [data-state]{color:var(--gold)}
+@media(max-width:640px){
+ .arcade-bottom{height:66px;border-bottom-width:4px}
+ .bottom-garland{inset:13px 0 4px;background-size:160px 53px}
+ .bottom-lights{height:19px}
+ .bottom-lights .arcade-bulb{width:8px;height:12px;margin-top:3px}
+ .bottom-lights .arcade-bulb::before{left:2px;top:-4px;height:5px}
+ .bottom-lights .arcade-bulb:nth-child(even){display:none}
+ #music-toggle [data-state]{min-width:22px}
+ #music-toggle[data-playback="waiting"] [data-state]{font-size:12px;letter-spacing:-.05em}
+}
+@media(forced-colors:active),print{.arcade-bottom{display:none}}

@@ -24,7 +24,7 @@
       }
     });
 
-    const MUSIC_KEY = "cpl-arcade-music-muted";
+    const MUSIC_KEY = "cpl-arcade-music-muted-v2"; // Reset the previous misleading switch state once.
     const MOTION_KEY = "cpl-arcade-motion";
 
     function readPreference(key) {
@@ -137,12 +137,10 @@
     renderMotion();
     document.body.classList.toggle("effects-hidden", document.hidden);
 
-    // Music is enabled by default. Browser autoplay restrictions may defer
-    // playback until a real user interaction; an explicit mute is respected.
-    let requested = false;
+    // Default to enabled, but never claim music is playing until playback
+    // has actually begun. Retry synchronously on a trusted activation.
     let playing = false;
-    let pending = false;
-    let resumeOnVisible = false;
+    let pending = null;
     let gamePaused = false;
     let revision = 0;
 
@@ -152,16 +150,22 @@
 
     function renderMusic() {
       const enabled = savedMuted !== true;
-      renderSwitch(musicButton, enabled);
+      const active = enabled && playing && music && !music.paused;
       if (musicButton) {
-        musicButton.setAttribute("aria-busy", String(pending));
-        musicButton.dataset.playback = playing ? "playing" : enabled ? "waiting" : "muted";
-        musicButton.title = !enabled ? "Turn Christmas music on" :
-          playing ? "Turn Christmas music off" : "Music enabled; starts when the browser allows it. Click to turn off.";
-        musicButton.setAttribute("aria-description", !enabled ? "Soundtrack disabled." :
-          playing ? "Soundtrack playing." : "Soundtrack enabled, awaiting playback.");
+        const mode = !enabled ? "muted" : active ? "playing" : pending ? "loading" : "waiting";
+        musicButton.dataset.playback = mode;
+        musicButton.setAttribute("aria-pressed", String(!!active));
+        musicButton.setAttribute("aria-busy", String(!!pending));
+        const state = musicButton.querySelector("[data-state]");
+        if (state) state.textContent = !enabled ? "OFF" : active ? "ON" : pending ? "…" : "PLAY";
+        musicButton.title = active ? "Turn Christmas music off" :
+          pending === "gesture" ? "Cancel soundtrack loading" : "Start Christmas music";
+        musicButton.setAttribute("aria-description", active ? "Soundtrack playing. Click to mute." :
+          pending === "gesture" ? "Loading soundtrack. Click to cancel." :
+          !enabled ? "Soundtrack disabled. Click to enable." : "Click to start the soundtrack.");
       }
-      if (enterButton) enterButton.setAttribute("aria-label", savedMuted === true ? "Enter arcade" : "Enter arcade with Christmas music");
+      if (enterButton) enterButton.setAttribute("aria-label", enabled ?
+        "Enter arcade with Christmas music" : "Enter arcade");
     }
 
     function rememberMuted(value) {
@@ -169,55 +173,46 @@
       writePreference(MUSIC_KEY, value ? "1" : "0");
     }
 
-    function stopMusic({ remember = false, preserveResume = false } = {}) {
-      const canResume = preserveResume && !gamePaused &&
-        (resumeOnVisible || (requested && playing));
+    function stopMusic({ remember = false } = {}) {
       revision += 1;
-      requested = false;
-      pending = false;
-      resumeOnVisible = canResume;
-      if (music) music.pause();
+      pending = null;
       playing = false;
       if (remember) rememberMuted(true);
+      if (music) music.pause();
       renderMusic();
     }
 
-    async function startMusic({ remember = false, explicit = false } = {}) {
-      if (!music || document.hidden || (gamePaused && !explicit)) return false;
+    async function startMusic(gesture = false) {
+      if (!music || savedMuted === true || document.hidden || (gamePaused && !gesture)) return false;
+      if (playing && !music.paused) return true;
+      // A gesture must be allowed to retry an automatic attempt that has not
+      // resolved yet, without waiting for it and losing user activation.
+      if (pending && !gesture) return false;
+      if (gesture) gamePaused = false;
       const requestRevision = ++revision;
-      requested = true;
-      pending = true;
-      resumeOnVisible = false;
-      if (explicit) gamePaused = false;
+      pending = gesture ? "gesture" : "auto";
       setStatus("");
       renderMusic();
-
       try {
-        // Keep play() in the synchronous portion of the click handler.
-        // Awaiting a fetch or timer first could lose the activation gesture.
         if (music.error) music.load();
+        music.muted = false;
         await music.play();
-        if (requestRevision !== revision) {
-          // A stale promise must not pause a newer, explicitly started track.
-          if (!requested || document.hidden || gamePaused) music.pause();
-          return false;
-        }
-        if (!requested || document.hidden || gamePaused) {
+        if (requestRevision !== revision) return false;
+        if (savedMuted === true || document.hidden || gamePaused) {
           stopMusic();
           return false;
         }
-        pending = false;
+        pending = null;
         playing = !music.paused;
-        if (playing && remember) rememberMuted(false);
         renderMusic();
         return playing;
       } catch (error) {
         if (requestRevision !== revision) return false;
-        stopMusic();
-        if (error?.name === "NotAllowedError") {
-          if (explicit) setStatus("Select Enter arcade to start the soundtrack.");
-        } else {
-          if (explicit) setStatus("The soundtrack couldn’t load. Try switching Music off and on.");
+        pending = null;
+        playing = false;
+        renderMusic();
+        if (gesture && error?.name !== "NotAllowedError") {
+          setStatus("The soundtrack couldn’t load. Click Music to retry.");
         }
         return false;
       }
@@ -226,12 +221,12 @@
     if (music) {
       music.volume = 0.6;
       music.addEventListener("playing", () => {
-        if (!requested || document.hidden || gamePaused) {
+        if (savedMuted === true || document.hidden || gamePaused) {
           music.pause();
           return;
         }
+        pending = null;
         playing = true;
-        pending = false;
         renderMusic();
       });
       music.addEventListener("pause", () => {
@@ -239,40 +234,40 @@
         playing = false;
         renderMusic();
       });
-      music.addEventListener("ended", () => stopMusic());
       music.addEventListener("error", () => {
-        if (!requested && !pending) return;
-        stopMusic();
-        setStatus("The soundtrack couldn’t load. Tap Music to try again.");
+        const wasExplicit = pending === "gesture";
+        revision += 1;
+        pending = null;
+        playing = false;
+        renderMusic();
+        if (wasExplicit) setStatus("The soundtrack couldn’t load. Click Music to retry.");
       });
     }
     renderMusic();
 
     musicButton?.addEventListener("click", () => {
-      if (savedMuted !== true) {
+      if ((playing && music && !music.paused) || pending === "gesture") {
         stopMusic({ remember: true });
         setStatus("");
-      } else {
-        rememberMuted(false);
-        void startMusic({ explicit: true });
+        return;
       }
+      rememberMuted(false);
+      void startMusic(true);
     });
 
     function startOnInteraction(event) {
-      if (!event.isTrusted || savedMuted === true || requested || playing ||
-          pending || document.hidden || gamePaused) return;
+      if (!event.isTrusted || savedMuted === true || playing ||
+          pending === "gesture" || document.hidden || gamePaused) return;
       if (event.target?.closest?.("#music-toggle,#enter-arcade,[data-game-link]")) return;
       if (event.type === "keydown" && (event.repeat || event.ctrlKey || event.altKey ||
           event.metaKey || ["Shift","Control","Alt","Meta","Escape"].includes(event.key))) return;
-      void startMusic();
+      void startMusic(true);
     }
     document.addEventListener("click", startOnInteraction, true);
     document.addEventListener("keydown", startOnInteraction, true);
 
     enterButton?.addEventListener("click", () => {
-      if (savedMuted !== true && !requested && !playing) {
-        void startMusic({ explicit: true });
-      }
+      if (savedMuted !== true && !playing && pending !== "gesture") void startMusic(true);
       games?.scrollIntoView({ behavior: motionEnabled ? "smooth" : "auto", block: "start" });
     });
 
@@ -288,18 +283,18 @@
 
     function resumeAfterHide() {
       document.body.classList.toggle("effects-hidden", document.hidden);
-      if (!document.hidden && savedMuted !== true && !gamePaused && !requested && !playing) {
+      if (!document.hidden && savedMuted !== true && !gamePaused && !playing && !pending) {
         void startMusic();
       }
     }
     document.addEventListener("visibilitychange", () => {
       document.body.classList.toggle("effects-hidden", document.hidden);
-      if (document.hidden) stopMusic({ preserveResume: true });
+      if (document.hidden) stopMusic();
       else resumeAfterHide();
     });
     window.addEventListener("pagehide", () => {
       document.body.classList.add("effects-hidden");
-      stopMusic({ preserveResume: true });
+      stopMusic();
     });
     window.addEventListener("pageshow", (event) => {
       if (event.persisted) gamePaused = false;

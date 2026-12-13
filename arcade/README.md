@@ -28,7 +28,7 @@ Both `assets/snow-globe-qr.svg` and `assets/snow-globe-qr.png` encode this exact
 https://davidfreeborn.github.io/christmas-wars/arcade/games/snow-globe/
 ```
 
-The SVG appears inside the native “Play on your phone” disclosure. Its accompanying direct link works on the current device. If the hosted path changes, regenerate both QR files and update the page links together.
+The SVG appears in the native modal opened by the Phone button in Snow Globe’s control base. The modal is outside the cabinet, so opening it never changes machine dimensions. Its accompanying direct link works on the current device. If the hosted path changes, regenerate both QR files and update the page links together.
 
 ## Alice’s reserved place
 
@@ -53,10 +53,12 @@ Game screenshots were cropped and resized for the gallery.
 
 ## Pixel arcade room and soundtrack
 
+The room is full width. Machines use four columns from 1500px, two columns on smaller desktops/tablets and one on phones. Matching marquee, screen, control deck and base dimensions keep the cabinets aligned; the description area shares the remaining height. The outside checkerboard was replaced by deep navy with edge garlands. Individual Christmas bulbs, moving marquee lights and three depths of snow provide motion, all controlled by the persistent Motion switch. Navigation links share an explicit line height; the external-link arrow is an SVG to avoid changing the text baseline.
+
 The December 2026 maximalist redesign uses `arcade-world.webp` (1672 × 941) and its separately composed `arcade-world-mobile.webp` (1086 × 1448). Both were created for this site with the built-in image generator. The responsive room artwork preserves the cabinets and decorations on phones. Game screenshots remain authentic captures inside HTML/CSS cabinet frames.
 
 The body font is Pixelify Sans, self-hosted from the official Google Fonts repository: https://github.com/google/fonts/tree/main/ofl/pixelifysans. Its OFL licence is in `assets/fonts/PixelifySans-OFL.txt`. Press Start 2P is used for title lettering and cabinet marquees.
 
 `arcade.js` controls one looping HTML audio element. Enter Arcade and the persistent Music switch are explicit start controls. A stored muted preference is respected; loading a page alone never starts sound. The switch reports successful playback, stops immediately when switched off, and guards against pending-play races. Music pauses for background tabs and game navigation. The Motion switch pauses snow and decorative lighting; system reduced-motion settings provide its default.
 
-The soundtrack is “Christmas Special (Chiptune)” by Alex McCulloch (Pro Sensory), released as CC0. Details, original source and processing are in `assets/audio/CREDITS.md` and `assets/audio/provenance.json`. The soundtrack is a composed, released recording; it is not a procedural note generator.
+The soundtrack is Tim Beek’s “8Bit Jingle Bells”, using the composer’s original loop under CC BY 4.0. The footer credits the track and composer, links the licence, and provides processing details. Details, original source and processing are in `assets/audio/CREDITS.md` and `assets/audio/provenance.json`. The soundtrack is a composed, released recording; it is not a procedural note generator.

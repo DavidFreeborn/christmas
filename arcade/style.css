@@ -15,3 +15,129 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}a:hove
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(forced-colors:active){.arcade-world,.snow-layer,.pixel-spark,.header-lights,.joystick,.arcade-buttons,.cabinet-base{display:none}.intro{aspect-ratio:auto;min-height:320px}.intro-copy{position:static;transform:none;width:auto;padding:35px 10px}.christmas-word,.arcade-word{text-shadow:none}.cabinet,.cabinet-marquee,.game-preview,.play-button,.enter-button,.arcade-switches button,.coming-soon{border:2px solid ButtonText;box-shadow:none;clip-path:none}.cabinet-controls{display:block;text-align:center}.play-button{display:inline-block}.site-header{position:static}.coming-soon::before,.cabinet::before,.cabinet-marquee::before{display:none}}
 @media print{body{background:white;color:black}.site-header{position:static}.arcade-switches,.header-lights,.snow-layer,.pixel-spark,.enter-button,.cabinet-controls,.cabinet-base{display:none}.intro{min-height:300px}.page{width:100%}.games{margin-top:0}.cabinet{break-inside:avoid;box-shadow:none;clip-path:none}.footer{color:black}.sound-status{display:none}}
+
+/* Full-width room, matching cabinet proportions and brighter Christmas effects. */
+body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b32 0,transparent 32%),radial-gradient(ellipse at 100% 75%,#351b34 0,transparent 32%);background-size:auto;background-position:0 0}
+.page{width:100%;margin:0}
+.masthead{width:calc(100% - 64px);max-width:2000px;gap:32px}
+.masthead nav{align-items:center;gap:24px;font:18px/22px var(--body)}
+.masthead nav a{display:inline-flex;align-items:center;gap:7px;height:44px;line-height:22px;padding:0;white-space:nowrap}
+.masthead nav a>span{display:block;line-height:22px}
+.masthead nav svg{width:11px;height:11px}
+.side-trim{position:fixed;top:90px;bottom:0;width:38px;z-index:6;pointer-events:none;overflow:hidden}
+.side-trim--left{left:0}.side-trim--right{right:0;transform:scaleX(-1)}
+.side-trim::before{content:"";position:absolute;top:0;left:0;width:110vh;height:42px;background:url("assets/arcade-garland.webp") center/190px 63px repeat-x;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+.intro{width:100%;height:clamp(560px,44vw,820px);min-height:0;aspect-ratio:auto;margin:0;overflow:hidden}
+.arcade-world img{object-fit:cover;object-position:center top}
+.intro-copy{top:22%}
+.christmas-word{font-size:clamp(34px,3.8vw,64px)}
+.arcade-word{font-size:clamp(50px,5.8vw,98px)}
+.lede{margin-top:21px;font-size:24px}
+
+.bulb-string{display:flex;align-items:flex-start;justify-content:space-around;pointer-events:none;border-top:3px solid #1b3c2e}
+.header-lights{height:25px;bottom:-22px;background:none;filter:none;animation:none}
+.arcade-bulb{--bulb:#ff596d;position:relative;display:block;flex:none;width:12px;height:18px;margin-top:5px;color:var(--bulb);filter:drop-shadow(0 0 6px currentColor);animation:bulb-twinkle 3.6s steps(1,end) var(--bulb-delay) infinite}
+.arcade-bulb--gold{--bulb:#ffe076}.arcade-bulb--mint{--bulb:#62ffd1}.arcade-bulb--blue{--bulb:#75bcff}
+.arcade-bulb::before{content:"";position:absolute;top:-6px;left:4px;width:4px;height:7px;background:#526344}
+.arcade-bulb::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#ffffffba 0 25%,transparent 25%),var(--bulb);clip-path:polygon(25% 0,75% 0,75% 16%,100% 16%,100% 72%,75% 72%,75% 100%,25% 100%,25% 72%,0 72%,0 16%,25% 16%)}
+.arcade-canopy{position:relative;top:-66px;height:0;z-index:5;pointer-events:none}
+.arcade-canopy::before{content:"";position:absolute;left:0;right:0;top:-51px;height:72px;background:url("assets/arcade-garland.webp") center/240px 80px repeat-x}
+.bank-lights{position:absolute;top:0;left:0;right:0;height:28px;border-color:#264c35}
+.bank-lights .arcade-bulb{width:14px;height:20px}
+.marquee-bulbs{position:absolute;left:8px;right:8px;top:0;display:flex;justify-content:space-around;pointer-events:none}
+.marquee-bulbs .arcade-bulb{width:5px;height:7px;margin-top:7px;animation-duration:2.8s}
+.marquee-bulbs .arcade-bulb::before{display:none}
+.cabinet-marquee::before{display:none}
+.cabinet-marquee::after{content:"";position:absolute;left:7px;right:7px;bottom:5px;height:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 12px,#ff91a8 12px 16px,transparent 16px 24px);animation:marquee-chase 2.4s steps(8,end) infinite}
+
+.games{width:min(calc(100% - 88px),1800px);margin:-38px auto 0;padding:0 0 30px;grid-auto-rows:1fr;align-items:stretch;gap:36px 28px;scroll-margin-top:120px}
+.cabinet{display:flex;flex-direction:column;padding-inline:12px}
+.cabinet-marquee{flex:none;min-height:126px;padding:21px 12px 13px}
+.game h2{display:flex;align-items:center;justify-content:center;min-height:54px;font-size:18px}
+.game-preview{flex:none}
+.game-preview:focus-visible{outline-offset:-4px;outline:4px solid #fff1ad}
+.cabinet-controls{flex:none;padding-inline:15px;gap:12px}
+.cabinet-controls:focus-visible{outline-offset:-5px}
+.play-button{min-width:128px;padding-inline:14px;font-size:11px}
+.cabinet-note{flex:1;min-height:112px;padding:16px 15px}
+.cabinet-base{flex:none;height:65px;padding:9px 17px}
+.phone-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:5px 10px;border:2px solid var(--accent);background:#101b2f;color:var(--accent);box-shadow:2px 3px var(--case-dark);font:19px/1.2 var(--body)}
+.phone-button svg{width:18px;height:18px}
+.phone-button:hover{background:#263c4b;color:#fff6c5}
+.phone-dialog{width:min(calc(100% - 32px),390px);max-height:calc(100% - 32px);padding:23px 26px 27px;border:3px solid var(--gold);background:#101b36;color:var(--paper);box-shadow:8px 8px #03091b;text-align:center;overflow:auto}
+.phone-dialog::backdrop{background:#040818d9}
+.phone-dialog form{display:flex;justify-content:flex-end;margin:0 0 18px}
+.dialog-close{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;background:#1b2c48;border:2px solid #94a8bb;font:19px var(--body)}
+.dialog-close:hover{background:#2a4162}
+.phone-dialog h2{font:14px/1.65 var(--pixel);color:var(--gold);margin:0 0 22px}
+.phone-dialog .qr-link{display:block;width:244px;max-width:100%;margin:0 auto;background:#fff}
+.phone-dialog .qr-link img{width:100%;height:auto}
+.phone-dialog p{font:20px/1.4 var(--body);margin:20px 0 14px}
+.dialog-play{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:9px 14px;border:2px solid #c7ffe0;background:#73edbc;color:#0a232b;font:20px/1.2 var(--body);text-decoration:none;box-shadow:3px 4px #245a4b}
+.dialog-play:hover{color:#091d22;background:#abffdc}
+.coming-soon{width:min(calc(100% - 88px),1800px);margin:36px auto 0}
+.coming-art{width:160px;max-height:128px}
+.footer{width:min(calc(100% - 88px),1800px)}
+
+.snow-layer{z-index:7}
+.snow-layer .snowflake{top:-24px;opacity:var(--opacity);box-shadow:1px 1px #abd6ec66;animation-name:snowfall-rich}
+.snowflake--near{clip-path:polygon(38% 0,62% 0,62% 25%,75% 25%,75% 38%,100% 38%,100% 62%,75% 62%,75% 75%,62% 75%,62% 100%,38% 100%,38% 75%,25% 75%,25% 62%,0 62%,0 38%,25% 38%,25% 25%,38% 25%);filter:drop-shadow(0 0 3px #d7edff88)}
+.snowflake--mid:nth-child(3n){clip-path:polygon(33% 0,66% 0,66% 33%,100% 33%,100% 66%,66% 66%,66% 100%,33% 100%,33% 66%,0 66%,0 33%,33% 33%)}
+.effects-hidden *,.effects-hidden *::before,.effects-hidden *::after{animation-play-state:paused!important}
+@keyframes snowfall-rich{0%{transform:translate3d(0,-24px,0) rotate(0)}50%{transform:translate3d(var(--sway),50vh,0) rotate(calc(var(--rotation) * .5))}100%{transform:translate3d(var(--drift),calc(100vh + 48px),0) rotate(var(--rotation))}}
+@keyframes bulb-twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 7px currentColor) brightness(1.15)}18%,42%{opacity:.45;filter:drop-shadow(0 0 2px currentColor) brightness(.7)}43%,68%{opacity:1;filter:drop-shadow(0 0 10px currentColor) brightness(1.6)}69%,85%{opacity:.7;filter:drop-shadow(0 0 4px currentColor) brightness(.9)}}
+@keyframes marquee-chase{to{background-position:24px 0}}
+
+@media(min-width:1500px){
+ .games{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+ .cabinet{padding-inline:10px}.game h2{font-size:14px}.creator{font-size:18px}
+ .cabinet-controls{padding-inline:8px;gap:8px}.play-button{min-width:112px;font-size:10px;padding-inline:10px}
+ .joystick{transform:scale(.85)}.arcade-buttons{gap:6px}.arcade-buttons i{width:16px;height:16px}
+ .game-description{font-size:19px}.cabinet-note{padding-inline:13px}
+}
+@media(min-width:2000px){.side-trim{width:52px}.side-trim::before{height:58px;background-size:245px 82px}.games{gap:32px}.game h2{font-size:16px}.creator{font-size:20px}}
+@media(max-width:1050px){
+ .masthead{width:calc(100% - 40px);gap:18px}.masthead nav{gap:15px}
+ .games,.coming-soon,.footer{width:calc(100% - 64px)}.games{gap:32px 24px}
+ .cabinet-controls{padding-inline:12px;gap:9px}.play-button{min-width:120px}
+ .lede{font-size:21px}.side-trim{width:25px}.side-trim::before{height:30px}
+}
+@media(min-width:641px) and (max-width:900px){
+ .intro{height:clamp(420px,55vw,495px);min-height:0}.intro-copy{top:22%}
+ .christmas-word{font-size:clamp(28px,4.4vw,40px)}.arcade-word{font-size:clamp(42px,6.2vw,56px)}
+ .lede{font-size:19px;margin-top:16px}.side-trim{display:none}
+ .games,.coming-soon,.footer{width:calc(100% - 40px)}.games{margin-top:-14px;gap:28px 22px}
+ .arcade-canopy{top:-40px}.arcade-canopy::before{height:57px;top:-38px;background-size:190px 64px}
+ .cabinet{padding-inline:10px}.cabinet-controls{gap:5px;padding-inline:7px}.joystick{transform:scale(.8)}
+ .play-button{min-width:110px;font-size:10px;padding-inline:9px}.game h2{font-size:14px}
+ .coming-art{width:130px}
+}
+@media(max-width:640px){
+ .masthead{width:calc(100% - 24px);gap:12px}.masthead nav{gap:12px;font-size:15px;line-height:20px}
+ .masthead nav a{height:40px;line-height:20px;gap:4px;padding:0}.masthead nav a>span{line-height:20px}.masthead nav svg{width:9px;height:9px}
+ .side-trim{display:none}.header-lights .arcade-bulb:nth-child(even),.bank-lights .arcade-bulb:nth-child(even){display:none}
+ .header-lights{height:19px;bottom:-16px}.header-lights .arcade-bulb{width:8px;height:12px;margin-top:3px}.header-lights .arcade-bulb::before{left:2px;top:-4px;height:5px}
+ .intro{height:auto;aspect-ratio:3/4;margin:0}.intro-copy{top:22%;width:82%}
+ .christmas-word{font-size:clamp(21px,6.1vw,34px)}.arcade-word{font-size:clamp(32px,9vw,49px)}.lede{font-size:18px;margin-top:15px}
+ .arcade-canopy{top:-19px}.arcade-canopy::before{top:-31px;height:43px;background-size:160px 53px}.bank-lights{height:20px}.bank-lights .arcade-bulb{width:9px;height:13px;margin-top:3px}.bank-lights .arcade-bulb::before{left:3px;top:-4px;height:5px}
+ .games{width:calc(100% - 28px);grid-template-columns:1fr;margin:10px auto 0;padding:0 0 20px;gap:34px;scroll-margin-top:96px}
+ .cabinet{padding-inline:11px}.cabinet-marquee{min-height:118px;padding:19px 10px 12px}.game h2{font-size:16px;min-height:48px}
+ .cabinet-controls{padding-inline:14px;gap:12px}.play-button{min-width:128px;font-size:11px}.joystick{transform:scale(.9)}
+ .cabinet-note{min-height:113px;padding:14px 15px}.cabinet-base{height:62px;padding-inline:16px}
+ .coming-soon{width:calc(100% - 28px);margin:33px auto 0}.coming-art{width:105px;max-height:105px}
+ .footer{width:calc(100% - 36px)}
+}
+@media(max-width:380px){
+ .masthead{gap:10px}.game h2{font-size:14px}.cabinet-controls{padding-inline:8px;gap:6px}
+ .play-button{min-width:110px;font-size:10px}.lede{font-size:17px}.coming-art{width:85px}
+ .phone-dialog{padding-inline:18px}.phone-dialog h2{font-size:12px}
+}
+@media(forced-colors:active){
+ .bulb-string,.marquee-bulbs,.arcade-canopy,.side-trim,.coin-slot,.vent,.cabinet-star{display:none}
+ .intro{height:auto;aspect-ratio:auto;min-height:320px}.games{margin-top:0}.phone-dialog{border:2px solid ButtonText;box-shadow:none}
+ .cabinet-marquee::after{display:none}.cabinet-base{display:flex;justify-content:center}
+}
+@media print{
+ body{background:white;color:black}.bulb-string,.marquee-bulbs,.arcade-canopy,.side-trim{display:none}
+ .intro{height:440px}.games{margin-top:0}
+}

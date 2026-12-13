@@ -9,6 +9,20 @@
     const soundStatus = document.getElementById("sound-status");
     const snowLayer = document.getElementById("snow-layer");
     const games = document.getElementById("games");
+    const phonePlayButton = document.getElementById("phone-play-button");
+    const phoneDialog = document.getElementById("phone-dialog");
+
+    phonePlayButton?.addEventListener("click", () => {
+      if (phoneDialog && !phoneDialog.open) phoneDialog.showModal();
+    });
+    phoneDialog?.addEventListener("click", (event) => {
+      if (event.target !== phoneDialog) return;
+      const bounds = phoneDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        phoneDialog.close();
+      }
+    });
 
     const MUSIC_KEY = "cpl-arcade-music-muted";
     const MOTION_KEY = "cpl-arcade-motion";
@@ -27,6 +41,7 @@
     let savedMuted = storedMusic === "1" ? true : storedMusic === "0" ? false : null;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compactViewport = window.matchMedia("(max-width: 640px)");
     const storedMotion = readPreference(MOTION_KEY);
     let motionOverride = storedMotion === "on" ? true : storedMotion === "off" ? false : null;
     let motionEnabled = motionOverride ?? !reducedMotion.matches;
@@ -48,19 +63,66 @@
       if (motionButton) motionButton.title = motionEnabled ? "Pause snowfall and lights" : "Play snowfall and lights";
     }
 
-    if (snowLayer && !snowLayer.childElementCount) {
+    function renderSnow() {
+      if (!snowLayer) return;
+      const compact = compactViewport.matches;
+      const depths = [
+        { name: "far", count: compact ? 24 : 50, size: [2, 4], duration: [23, 34], opacity: [0.34, 0.58], drift: [20, 48] },
+        { name: "mid", count: compact ? 20 : 40, size: [4, 7], duration: [15, 24], opacity: [0.56, 0.82], drift: [34, 80] },
+        { name: "near", count: compact ? 8 : 18, size: compact ? [7, 10] : [8, 13], duration: [9, 15], opacity: [0.78, 0.96], drift: [56, 120] },
+      ];
+      // Repeatable distribution spreads every depth across the viewport.
+      // Negative offsets make the snowfall full immediately on entry.
+      let seed = 0xc1c0ffee;
+      const random = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const between = ([min, max]) => min + random() * (max - min);
       const snow = document.createDocumentFragment();
-      for (let i = 0; i < 28; i += 1) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        flake.style.setProperty("--x", `${((i + 0.5) * 100 / 28).toFixed(2)}%`);
-        flake.style.setProperty("--delay", `${-((i * 2.37) % 19).toFixed(2)}s`);
-        flake.style.setProperty("--duration", `${14 + (i * 7) % 11}s`);
-        flake.style.setProperty("--size", `${2 + i % 3}px`);
-        snow.append(flake);
-      }
-      snowLayer.append(snow);
+      depths.forEach((depth, layer) => {
+        for (let i = 0; i < depth.count; i += 1) {
+          const flake = document.createElement("span");
+          const duration = between(depth.duration);
+          const phase = (i * 0.61803398875 + layer * 0.271 + 0.137) % 1;
+          const drift = Math.round(between(depth.drift)) * (random() < 0.5 ? -1 : 1);
+          flake.className = `snowflake snowflake--${depth.name}`;
+          flake.style.setProperty("--x", `${((i + 0.1 + random() * 0.8) * 100 / depth.count).toFixed(2)}%`);
+          flake.style.setProperty("--delay", `${(-duration * phase).toFixed(2)}s`);
+          flake.style.setProperty("--duration", `${duration.toFixed(2)}s`);
+          flake.style.setProperty("--size", `${Math.round(between(depth.size))}px`);
+          flake.style.setProperty("--opacity", between(depth.opacity).toFixed(2));
+          flake.style.setProperty("--drift", `${drift}px`);
+          flake.style.setProperty("--sway", `${Math.round(drift * 0.35 + between([-18, 18]))}px`);
+          flake.style.setProperty("--rotation", `${Math.round(between([-120, 120]))}deg`);
+          snow.append(flake);
+        }
+      });
+      snowLayer.replaceChildren(snow);
     }
+    renderSnow();
+    if (typeof compactViewport.addEventListener === "function") {
+      compactViewport.addEventListener("change", renderSnow);
+    } else {
+      compactViewport.addListener(renderSnow);
+    }
+
+    const bulbColours = ["red", "gold", "mint", "blue"];
+    document.querySelectorAll("[data-arcade-bulbs]").forEach((container, stringIndex) => {
+      if (container.childElementCount) return;
+      const requestedCount = Number.parseInt(container.dataset.bulbCount, 10);
+      const count = Number.isFinite(requestedCount) ? Math.max(4, Math.min(80, requestedCount)) : 24;
+      const bulbs = document.createDocumentFragment();
+      container.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < count; i += 1) {
+        const bulb = document.createElement("span");
+        bulb.className = `arcade-bulb arcade-bulb--${bulbColours[i % bulbColours.length]}`;
+        bulb.style.setProperty("--bulb-index", String(i));
+        bulb.style.setProperty("--bulb-delay", `${(-((i % 8) * 0.3 + stringIndex * 0.19)).toFixed(2)}s`);
+        bulbs.append(bulb);
+      }
+      container.append(bulbs);
+    });
 
     motionButton?.addEventListener("click", () => {
       motionOverride = !motionEnabled;
@@ -73,6 +135,7 @@
       reducedMotion.addListener(renderMotion);
     }
     renderMotion();
+    document.body.classList.toggle("effects-hidden", document.hidden);
 
     // A stored preference never starts audio on page load. Only the two
     // explicitly labelled music/enter controls initiate a fresh playback.
@@ -207,15 +270,20 @@
     document.addEventListener("auxclick", suspendForNavigation, true);
 
     function resumeAfterHide() {
+      document.body.classList.toggle("effects-hidden", document.hidden);
       if (!document.hidden && resumeOnVisible && !gamePaused) {
         void startMusic();
       }
     }
     document.addEventListener("visibilitychange", () => {
+      document.body.classList.toggle("effects-hidden", document.hidden);
       if (document.hidden) stopMusic({ preserveResume: true });
       else resumeAfterHide();
     });
-    window.addEventListener("pagehide", () => stopMusic({ preserveResume: true }));
+    window.addEventListener("pagehide", () => {
+      document.body.classList.add("effects-hidden");
+      stopMusic({ preserveResume: true });
+    });
     window.addEventListener("pageshow", resumeAfterHide);
   }
 

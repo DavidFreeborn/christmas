@@ -1,34 +1,49 @@
 {
-  "title": "Christmas Special (Chiptune)",
-  "creator": "Alex McCulloch (Pro Sensory)",
-  "source_page": "https://opengameart.org/content/christmas-special-chiptune",
-  "download_url": "https://opengameart.org/sites/default/files/Christmas%20Special%28Chiptune%29.wav",
-  "licence": "CC0 1.0 Universal",
-  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "published": "2018-12-13",
-  "source_file": "christmas-special-chiptune-original.wav",
-  "derived_files": [
-    "christmas-special-chiptune-web.mp3"
+  "title": "8Bit Jingle Bells",
+  "version": "Loop",
+  "creator": "Tim Beek",
+  "source_page": "https://timbeek.com/royalty-free-music/8bit-jingle-bells",
+  "source_pack": "https://timbeek.itch.io/royalty-free-music-pack",
+  "source_archive": "Royalty Free Music Loops OGG.zip",
+  "source_archive_upload_id": 1832395,
+  "source_archive_entry": "Royalty Free Music Loops OGG/8Bit Jingle Bells Loop.ogg",
+  "download_method": "Free public itch.io download flow, using the creator’s No thanks, just take me to the downloads option. No payment, account or paid licence.",
+  "licence": "Creative Commons Attribution 4.0 International",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "licence_evidence": [
+    "Current composer track page explicitly labels CC BY 4.0 and requires title/author credit.",
+    "Composer’s itch.io page labels the entire pack CC BY 4.0.",
+    "The included Creative Commons License.pdf names 8bit Jingle Bells and grants incorporation and editing with Music by timbeek.com credit."
   ],
-  "processing": "Uniform -5.63 dB gain; high-quality MP3 encoding; no edits to music or timing. Target integrated loudness around -18 LUFS.",
-  "notes": "Source explicitly tagged chiptune, composer states public domain and appreciates name credit. About 2.2 seconds of quiet tail; not preferred as a continuous loop. No subjective audition claim.",
+  "required_credit": "“8Bit Jingle Bells” by Tim Beek (timbeek.com). CC BY 4.0. Converted to MP3 and level adjusted.",
+  "source_duration_seconds": 60.73471655328798,
+  "mp3_decoded_duration_seconds": 60.73575963718821,
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "tempo_estimate_bpm": 122.488,
+  "tempo_method": "Positive spectral-flux autocorrelation at 22050 Hz, 2048-sample STFT, 64-sample hop; strongest peak between 100 and 160 BPM with parabolic interpolation. Estimated, not composer-published.",
+  "processing": "Original authored loop; decoded OGG to float PCM, uniform -2.59 dB gain, LAME MP3 VBR quality 2, ID3 title/author/source/licence tags. Original tempo, pitch and arrangement preserved. Approximately 1 ms decoded encoder padding remains.",
+  "integrated_loudness_lufs": -17.99,
+  "true_peak_dbtp": -2.04,
+  "deployed_file": "8bit-jingle-bells.mp3",
   "files": [
     {
-      "name": "christmas-special-chiptune-original.wav",
-      "bytes": 20980626,
-      "sha256": "253c475eb9008ea230150aed826966ea7c21ccae486be4284eaa47c2accbb175",
-      "duration_seconds": 118.936961,
-      "codec": "pcm_s16le",
-      "channels": 2
+      "name": "tim-beek-8bit-jingle-bells-loop-original.ogg",
+      "bytes": 3073545,
+      "sha256": "5ce0320eba51c521557cf71d07ecdd2d4a4cf4d54e07a4b7629fc541c93aaef7"
     },
     {
-      "name": "christmas-special-chiptune-web.mp3",
-      "bytes": 3081799,
-      "sha256": "4df6ee08fd7e9a9f8e02284d9bc781515e5182f2dbc6f7b786429e38fe2857be",
-      "duration_seconds": 118.987755,
-      "codec": "mp3",
-      "channels": 2
+      "name": "8bit-jingle-bells.mp3",
+      "bytes": 1289879,
+      "sha256": "807dd5b09027740e0f9214dff8a1229fd50314101ed95a7e6cb682f71094c3c3"
+    },
+    {
+      "name": "tim-beek-creative-commons-license.pdf",
+      "bytes": 156458,
+      "sha256": "f85dd5ba9770c5d17ef059f9feb03d8e769ec729bdb3f5b24689b8e9329d35bb"
     }
   ],
-  "deployed_file": "christmas-chiptune.mp3"
+  "selection_reason": "Recognisable requested traditional Christmas melody in an established composer’s chiptune arrangement, explicit self-hosting licence, and a purpose-made loop with no long quiet tail.",
+  "evaluation_limit": "Technical analysis and primary-source identity/licence verification were performed. No subjective audition claim is made.",
+  "retrieved_date": "2026-12-13"
 }

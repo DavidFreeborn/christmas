@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("assets/fonts/PressStart2P-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #f7f2e8;
@@ -5,6 +13,8 @@
   --red: #a6242e;
   --muted: #66645e;
   --line: #d8cebc;
+  --gold: #c49a4b;
+  --pine: #174137;
   --focus: #254ab7;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-family: Georgia, "Times New Roman", serif;
@@ -54,31 +64,72 @@ p, h1, h2 { margin: 0; }
 .masthead nav a:hover { text-decoration: underline; }
 
 .intro {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
   align-items: center;
-  gap: 28px;
-  padding-block: 32px 38px;
+  gap: 12px;
+  margin-block: 48px 40px;
+  padding: 60px 34px 25px;
+  border: 10px solid var(--red);
+  outline: 2px solid var(--gold);
+  background: #fff8e8;
+  box-shadow: inset 0 0 0 2px #e2c489, 5px 5px 0 #d9c9a6;
 }
-.edition { margin-bottom: 13px; color: var(--red); font: 500 13px/1.5 var(--sans); letter-spacing: .035em; }
-.edition span { margin-left: 8px; }
-h1 { font-size: clamp(52px, 6.8vw, 82px); line-height: .96; font-weight: 400; letter-spacing: -.055em; }
-h1 em { color: var(--red); font-weight: 400; }
-.title-star { display: inline-block; margin-left: 19px; color: var(--red); font-size: .35em; vertical-align: .55em; }
-.lede { margin-top: 20px; font-size: 18px; line-height: 1.55; }
-.intro-art { width: 100%; max-height: 310px; object-fit: contain; }
+.intro::before, .intro::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #ffedb0 0 5px, transparent 5px 26px);
+  filter: drop-shadow(0 0 3px #ffd980);
+  pointer-events: none;
+}
+.intro::before { top: -7px; }
+.intro::after { bottom: -7px; }
+.intro-garland {
+  position: absolute;
+  z-index: 1;
+  top: -57px;
+  left: -17px;
+  right: -17px;
+  height: 120px;
+  background: url("assets/arcade-garland.webp") center / 380px 127px round no-repeat;
+  pointer-events: none;
+}
+.intro-copy { position: relative; z-index: 2; }
+h1 { font-weight: 400; }
+.christmas-word {
+  display: block;
+  color: var(--red);
+  font-size: clamp(52px, 5.7vw, 76px);
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.arcade-word {
+  display: block;
+  margin-top: 9px;
+  color: var(--ink);
+  font: 400 clamp(34px, 4vw, 54px)/1.25 "Press Start 2P", monospace;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #e5bd69;
+}
+.lede { margin-top: 21px; color: var(--pine); font-size: 17px; line-height: 1.5; }
+.intro-art { width: 100%; max-height: 280px; object-fit: contain; }
 
 .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 36px; scroll-margin-top: 20px; }
 .game { min-width: 0; }
-.game-preview { display: block; overflow: hidden; background: #ece3d3; }
-.game-preview img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.game-preview { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #ece3d3; border: 4px solid var(--red); box-shadow: 0 0 0 1px var(--gold); }
+.game-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .snow-preview { background: #05091b; }
 .harp-preview { background: #0c1a29; }
 .snow-preview img, .harp-preview img { object-fit: contain; }
-.tree-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); aspect-ratio: 16 / 9; }
-.tree-preview img { height: auto; min-height: 0; aspect-ratio: 8 / 9; object-fit: contain; }
+.tree-preview img { width: 50%; object-fit: contain; }
 .tree-preview img:first-child { background: #5c6182; }
-.tree-preview img:last-child { background: #e2e3df; }
+.tree-preview img:last-child { left: 50%; background: #e2e3df; }
 .game-preview:hover { outline: 2px solid var(--red); outline-offset: 4px; }
 .game-heading { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin-top: 18px; }
 .game-heading > div { min-width: 0; }
@@ -112,8 +163,11 @@ h1 em { color: var(--red); font-weight: 400; }
 
 @media (max-width: 900px) {
   .page { width: calc(100% - 64px); }
-  .intro { gap: 10px; }
-  .intro-art { max-height: 290px; }
+  .intro { gap: 6px; padding-inline: 24px; }
+  .intro-art { max-height: 250px; }
+  .christmas-word { font-size: 57px; }
+  .arcade-word { font-size: 36px; }
+  .lede { font-size: 16px; max-width: 25ch; }
   .games { gap: 38px 26px; }
   .game-heading { gap: 12px; align-items: flex-start; }
   .play-link { margin-top: 1px; padding-inline: 13px; gap: 10px; }
@@ -127,13 +181,14 @@ h1 em { color: var(--red); font-weight: 400; }
   .lab-brand img { width: 47px; }
   .lab-brand span { font-size: 11px; }
   .masthead nav { gap: 17px; font-size: 12px; margin-left: auto; }
-  .intro { grid-template-columns: 1fr; gap: 8px; padding-block: 29px 27px; }
-  .edition { margin-bottom: 11px; font-size: 12px; }
-  h1 { font-size: clamp(52px, 15vw, 70px); }
-  .title-star { margin-left: 15px; }
-  .lede { margin-top: 15px; font-size: 17px; }
-  .wide-only { display: none; }
-  .intro-art { max-width: 270px; max-height: 180px; justify-self: center; }
+  .intro { grid-template-columns: 1fr; gap: 7px; margin-block: 36px 32px; padding: 54px 18px 17px; border-width: 8px; text-align: center; }
+  .intro::before { top: -6px; }
+  .intro::after { bottom: -6px; }
+  .intro-garland { top: -40px; left: -12px; right: -12px; height: 95px; background-size: 300px 100px; }
+  .christmas-word { font-size: clamp(45px, 13vw, 62px); }
+  .arcade-word { margin-top: 7px; font-size: clamp(30px, 9vw, 42px); text-shadow: 2px 2px 0 #e5bd69; }
+  .lede { margin: 15px auto 0; font-size: 15px; max-width: 27ch; }
+  .intro-art { max-width: 255px; max-height: 155px; justify-self: center; }
   .games { grid-template-columns: 1fr; gap: 33px; }
   .game-heading { align-items: center; margin-top: 15px; }
   .game h2 { font-size: 29px; }
@@ -159,19 +214,22 @@ h1 em { color: var(--red); font-weight: 400; }
 }
 
 @media (min-width: 641px) and (max-height: 750px) {
-  .intro { padding-block: 24px 30px; }
-  .intro-art { max-height: 260px; }
-  h1 { font-size: clamp(52px, 6.3vw, 74px); }
+  .intro { padding-block: 53px 22px; }
+  .intro-art { max-height: 250px; }
 }
 
 @media (forced-colors: active) {
   .play-link { border: 1px solid ButtonText; }
   .game-preview { border: 1px solid CanvasText; }
+  .intro { border-color: CanvasText; outline: 0; box-shadow: none; }
+  .intro::before, .intro::after, .intro-garland { display: none; }
+  .arcade-word { text-shadow: none; }
 }
 
 @media print {
   .page { width: 100%; }
-  .intro { padding-block: 15px; }
+  .intro { margin-block: 15px; padding-block: 15px; border-width: 1px; outline: 0; box-shadow: none; }
+  .intro::before, .intro::after, .intro-garland { display: none; }
   .intro-art { max-height: 190px; }
   .games { gap: 22px; }
   .game { break-inside: avoid; }

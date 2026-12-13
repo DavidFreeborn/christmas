@@ -1,6 +1,6 @@
 # Christmas Arcade
 
-A static showcase for the Computational Philosophy Lab’s Christmas Hackathon 2026. The landing page is `index.html`, with its presentation in `style.css` and images in `assets/`.
+A static showcase for the Computational Philosophy Lab’s Christmas Hackathon 2026. The landing page is `index.html`, with its presentation in `style.css` and images in `assets/`. The marquee contains only the title “Christmas Arcade” and the subtitle “From the CPL Christmas Hackathon 2026”.
 
 - Published page: <https://davidfreeborn.github.io/christmas-wars/arcade/>
 - CPL: <https://cpl.sites.northeastern.edu/>
@@ -44,6 +44,8 @@ The “Still under the tree” row credits Alice C Helliwell and links to her we
 | `assets/gravitational-harp.webp` | Actual screenshot of David’s Gravitational Harp. |
 | `assets/christmas-wars.webp` | Actual screenshot of David’s Christmas Wars. |
 | `assets/arcade-hero.webp` | Generated pixel-art hero created for this showcase, depicting a snowy red arcade cabinet and decorated tree, with a transparent background. |
+| `assets/arcade-garland.webp` | Generated transparent pixel-art evergreen garland, created for the Christmas Arcade marquee with crimson bows, gold ornaments and fairy lights. |
+| `assets/fonts/PressStart2P-Regular.woff2` | Press Start 2P, self-hosted from the [official Google Fonts source](https://github.com/google/fonts/tree/main/ofl/pressstart2p), used for the ARCADE title. Licence in `assets/fonts/PressStart2P-OFL.txt`. |
 | `assets/christmas-arcade.webp` | The original cream-background version of the hero, used for social sharing previews. |
 | `assets/snow-globe-qr.svg`, `assets/snow-globe-qr.png` | Static QR codes generated for the hosted Snow Globe URL above. |
 

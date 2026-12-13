@@ -32,7 +32,7 @@ The SVG appears in the native modal opened by the Phone button in Snow Globe’s
 
 ## Alice’s reserved place
 
-The “Still under the tree” row credits Alice C Helliwell and links to her website. Her forthcoming Christmas tree game is separate from George’s Tree Game. Replace the reserved row with a game entry when her playable link and preview are available; retain her full credit and profile link.
+Alice C Helliwell has a full matching fifth cabinet, with her profile link, an explicitly decorative pixel-tree preview, and a noninteractive Coming soon control. The provisional label Christmas Tree is not a confirmed game title. When her playable URL and real screenshot are supplied, update the title, preview, description and Play links, retaining her credit. Her game is separate from George’s Tree Game.
 
 ## Asset provenance
 
@@ -53,12 +53,12 @@ Game screenshots were cropped and resized for the gallery.
 
 ## Pixel arcade room and soundtrack
 
-The room is full width. Machines use four columns from 1500px, two columns on smaller desktops/tablets and one on phones. Matching marquee, screen, control deck and base dimensions keep the cabinets aligned; the description area shares the remaining height. The outside checkerboard was replaced by deep navy with edge garlands. Individual Christmas bulbs, moving marquee lights and three depths of snow provide motion, all controlled by the persistent Motion switch. Navigation links share an explicit line height; the external-link arrow is an SVG to avoid changing the text baseline.
+The room is full width. Machines use five columns from 1680px, a centred three-plus-two arrangement from 1051px, two columns with the fifth cabinet centred on smaller desktops/tablets and one column on phones. Matching marquee, screen, control deck and base dimensions keep the cabinets aligned; the description area shares the remaining height. The outside checkerboard was replaced by deep navy. The header bulbs occupy their own strip; the side garlands are confined to the cabinet bank and the canopy occupies its own band below the hero artwork, preventing overlapping decorations. Individual Christmas bulbs, moving marquee lights and three depths of snow provide motion, all controlled by the persistent Motion switch. Navigation links share an explicit line height; the external-link arrow is an SVG to avoid changing the text baseline.
 
 The December 2026 maximalist redesign uses `arcade-world.webp` (1672 × 941) and its separately composed `arcade-world-mobile.webp` (1086 × 1448). Both were created for this site with the built-in image generator. The responsive room artwork preserves the cabinets and decorations on phones. Game screenshots remain authentic captures inside HTML/CSS cabinet frames.
 
 The body font is Pixelify Sans, self-hosted from the official Google Fonts repository: https://github.com/google/fonts/tree/main/ofl/pixelifysans. Its OFL licence is in `assets/fonts/PixelifySans-OFL.txt`. Press Start 2P is used for title lettering and cabinet marquees.
 
-`arcade.js` controls one looping HTML audio element. Enter Arcade and the persistent Music switch are explicit start controls. A stored muted preference is respected; loading a page alone never starts sound. The switch reports successful playback, stops immediately when switched off, and guards against pending-play races. Music pauses for background tabs and game navigation. The Motion switch pauses snow and decorative lighting; system reduced-motion settings provide its default.
+`arcade.js` controls one looping HTML audio element. Music is enabled by default, attempts playback on arrival, and starts on the first eligible user interaction if autoplay is blocked. Enter Arcade and the persistent Music switch also control playback. A stored muted preference is respected. The switch indicates the enabled preference, with accessible playback state; it stops immediately when switched off and guards against pending-play races. Music pauses for background tabs and game navigation. The Motion switch pauses snow and decorative lighting; system reduced-motion settings provide its default.
 
 The soundtrack is Tim Beek’s “8Bit Jingle Bells”, using the composer’s original loop under CC BY 4.0. The footer credits the track and composer, links the licence, and provides processing details. Details, original source and processing are in `assets/audio/CREDITS.md` and `assets/audio/provenance.json`. The soundtrack is a composed, released recording; it is not a procedural note generator.

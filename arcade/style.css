@@ -141,3 +141,61 @@ body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b3
  body{background:white;color:black}.bulb-string,.marquee-bulbs,.arcade-canopy,.side-trim{display:none}
  .intro{height:440px}.games{margin-top:0}
 }
+
+/* Keep the pixel-art room and the decorative framework in separate zones. */
+.header-lights{position:relative;bottom:auto;left:auto;right:auto;height:24px;overflow:hidden;margin:0}
+.intro{isolation:isolate}
+.cabinet-bank{position:relative;isolation:isolate;padding-bottom:12px}
+.cabinet-bank .side-trim{position:absolute;top:96px;bottom:0;z-index:0}
+.cabinet-bank .side-trim::before{width:200vh}
+.arcade-canopy{top:auto;height:88px;overflow:hidden;z-index:1;margin:0}
+.arcade-canopy::before{top:0;height:70px;background-size:240px 80px}
+.bank-lights{top:59px;height:27px}
+.games{margin:12px auto 0;scroll-margin-top:148px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:32px 24px}
+.games>.cabinet{grid-column:span 2}
+.games>.cabinet:last-child{grid-column:2 / span 2}
+.cabinet--gold{--case:#a36a29;--case-light:#db9b48;--case-dark:#644023;--accent:#fff0a3}
+.alice-preview{background:#101a36}
+.alice-preview svg{width:100%;height:100%;object-fit:cover}
+.cabinet--pending .cabinet-controls{cursor:default}
+.cabinet--pending .play-button{font-size:9px;letter-spacing:-.04em;white-space:nowrap;min-width:0;padding-inline:9px;box-shadow:0 5px 0 #82541f,3px 8px 0 #080e21}
+.cabinet--pending .cabinet-controls:hover{background:#18253a}
+.cabinet--pending .cabinet-controls:hover .play-button,.cabinet--pending .cabinet-controls:active .play-button{background:var(--accent);transform:none;box-shadow:0 5px 0 #82541f,3px 8px 0 #080e21}
+.cabinet--pending .game-preview:hover{outline-color:var(--accent);filter:none}
+#music-toggle[data-playback="waiting"] .sound-waves{opacity:.55}
+@media(min-width:1051px) and (max-width:1679px){
+ .games{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .games>.cabinet:nth-child(4){grid-column:2 / span 2}
+ .games>.cabinet:nth-child(5){grid-column:4 / span 2}
+ .game h2{font-size:clamp(14px,1.12vw,18px)}
+ .cabinet-controls{padding-inline:8px;gap:8px}
+ .play-button{min-width:112px;font-size:10px;padding-inline:10px}
+ .joystick{transform:scale(.85)}.arcade-buttons{gap:6px}.arcade-buttons i{width:16px;height:16px}
+}
+@media(min-width:1680px){
+ .games{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+ .games>.cabinet,.games>.cabinet:last-child{grid-column:auto}
+ .game h2{font-size:clamp(12px,.83vw,16px)}
+ .cabinet-controls{padding-inline:6px;gap:6px}
+ .joystick{width:42px;transform:scale(.8);transform-origin:center}
+ .joystick::before{left:17px}.joystick i{left:7px}
+ .arcade-buttons{gap:5px}.arcade-buttons i{width:15px;height:15px}
+ .play-button{min-width:105px;padding-inline:9px}
+ .cabinet-note{padding-inline:12px;min-height:118px}
+ .game-description{font-size:19px}
+}
+@media(min-width:641px) and (max-width:900px){
+ .arcade-canopy{height:73px}.arcade-canopy::before{height:58px;background-size:190px 64px}.bank-lights{top:48px}
+ .games{margin-top:12px}
+}
+@media(max-width:640px){
+ .header-lights{height:18px;bottom:auto}
+ .arcade-canopy{height:54px}.arcade-canopy::before{height:43px;background-size:160px 53px}
+ .bank-lights{top:35px;height:19px}
+ .games{grid-template-columns:minmax(0,1fr);margin-top:8px;scroll-margin-top:116px}
+ .games>.cabinet,.games>.cabinet:last-child{grid-column:auto}
+}
+@media(forced-colors:active),print{
+ .arcade-canopy,.cabinet-bank .side-trim,.header-lights{display:none}
+ .games{margin-top:12px}
+}

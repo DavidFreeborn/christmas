@@ -137,8 +137,8 @@
     renderMotion();
     document.body.classList.toggle("effects-hidden", document.hidden);
 
-    // A stored preference never starts audio on page load. Only the two
-    // explicitly labelled music/enter controls initiate a fresh playback.
+    // Music is enabled by default. Browser autoplay restrictions may defer
+    // playback until a real user interaction; an explicit mute is respected.
     let requested = false;
     let playing = false;
     let pending = false;
@@ -151,10 +151,15 @@
     }
 
     function renderMusic() {
-      renderSwitch(musicButton, playing);
+      const enabled = savedMuted !== true;
+      renderSwitch(musicButton, enabled);
       if (musicButton) {
         musicButton.setAttribute("aria-busy", String(pending));
-        musicButton.title = playing ? "Turn Christmas music off" : "Play Christmas music";
+        musicButton.dataset.playback = playing ? "playing" : enabled ? "waiting" : "muted";
+        musicButton.title = !enabled ? "Turn Christmas music on" :
+          playing ? "Turn Christmas music off" : "Music enabled; starts when the browser allows it. Click to turn off.";
+        musicButton.setAttribute("aria-description", !enabled ? "Soundtrack disabled." :
+          playing ? "Soundtrack playing." : "Soundtrack enabled, awaiting playback.");
       }
       if (enterButton) enterButton.setAttribute("aria-label", savedMuted === true ? "Enter arcade" : "Enter arcade with Christmas music");
     }
@@ -210,9 +215,9 @@
         if (requestRevision !== revision) return false;
         stopMusic();
         if (error?.name === "NotAllowedError") {
-          setStatus("Tap Music to start the soundtrack.");
+          if (explicit) setStatus("Select Enter arcade to start the soundtrack.");
         } else {
-          setStatus("The soundtrack couldn’t load. Tap Music to try again.");
+          if (explicit) setStatus("The soundtrack couldn’t load. Try switching Music off and on.");
         }
         return false;
       }
@@ -244,17 +249,29 @@
     renderMusic();
 
     musicButton?.addEventListener("click", () => {
-      if (requested || playing) {
+      if (savedMuted !== true) {
         stopMusic({ remember: true });
         setStatus("");
       } else {
-        void startMusic({ remember: true, explicit: true });
+        rememberMuted(false);
+        void startMusic({ explicit: true });
       }
     });
 
+    function startOnInteraction(event) {
+      if (!event.isTrusted || savedMuted === true || requested || playing ||
+          pending || document.hidden || gamePaused) return;
+      if (event.target?.closest?.("#music-toggle,#enter-arcade,[data-game-link]")) return;
+      if (event.type === "keydown" && (event.repeat || event.ctrlKey || event.altKey ||
+          event.metaKey || ["Shift","Control","Alt","Meta","Escape"].includes(event.key))) return;
+      void startMusic();
+    }
+    document.addEventListener("click", startOnInteraction, true);
+    document.addEventListener("keydown", startOnInteraction, true);
+
     enterButton?.addEventListener("click", () => {
       if (savedMuted !== true && !requested && !playing) {
-        void startMusic({ remember: true, explicit: true });
+        void startMusic({ explicit: true });
       }
       games?.scrollIntoView({ behavior: motionEnabled ? "smooth" : "auto", block: "start" });
     });
@@ -271,7 +288,7 @@
 
     function resumeAfterHide() {
       document.body.classList.toggle("effects-hidden", document.hidden);
-      if (!document.hidden && resumeOnVisible && !gamePaused) {
+      if (!document.hidden && savedMuted !== true && !gamePaused && !requested && !playing) {
         void startMusic();
       }
     }
@@ -284,7 +301,11 @@
       document.body.classList.add("effects-hidden");
       stopMusic({ preserveResume: true });
     });
-    window.addEventListener("pageshow", resumeAfterHide);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) gamePaused = false;
+      resumeAfterHide();
+    });
+    if (savedMuted !== true && !document.hidden) void startMusic();
   }
 
   if (document.readyState === "loading") {

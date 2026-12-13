@@ -1,0 +1,34 @@
+{
+  "title": "Christmas Special (Chiptune)",
+  "creator": "Alex McCulloch (Pro Sensory)",
+  "source_page": "https://opengameart.org/content/christmas-special-chiptune",
+  "download_url": "https://opengameart.org/sites/default/files/Christmas%20Special%28Chiptune%29.wav",
+  "licence": "CC0 1.0 Universal",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "published": "2018-12-13",
+  "source_file": "christmas-special-chiptune-original.wav",
+  "derived_files": [
+    "christmas-special-chiptune-web.mp3"
+  ],
+  "processing": "Uniform -5.63 dB gain; high-quality MP3 encoding; no edits to music or timing. Target integrated loudness around -18 LUFS.",
+  "notes": "Source explicitly tagged chiptune, composer states public domain and appreciates name credit. About 2.2 seconds of quiet tail; not preferred as a continuous loop. No subjective audition claim.",
+  "files": [
+    {
+      "name": "christmas-special-chiptune-original.wav",
+      "bytes": 20980626,
+      "sha256": "253c475eb9008ea230150aed826966ea7c21ccae486be4284eaa47c2accbb175",
+      "duration_seconds": 118.936961,
+      "codec": "pcm_s16le",
+      "channels": 2
+    },
+    {
+      "name": "christmas-special-chiptune-web.mp3",
+      "bytes": 3081799,
+      "sha256": "4df6ee08fd7e9a9f8e02284d9bc781515e5182f2dbc6f7b786429e38fe2857be",
+      "duration_seconds": 118.987755,
+      "codec": "mp3",
+      "channels": 2
+    }
+  ],
+  "deployed_file": "christmas-chiptune.mp3"
+}

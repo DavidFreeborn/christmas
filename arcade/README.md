@@ -50,3 +50,13 @@ The “Still under the tree” row credits Alice C Helliwell and links to her we
 | `assets/snow-globe-qr.svg`, `assets/snow-globe-qr.png` | Static QR codes generated for the hosted Snow Globe URL above. |
 
 Game screenshots were cropped and resized for the gallery.
+
+## Pixel arcade room and soundtrack
+
+The December 2026 maximalist redesign uses `arcade-world.webp` (1672 × 941) and its separately composed `arcade-world-mobile.webp` (1086 × 1448). Both were created for this site with the built-in image generator. The responsive room artwork preserves the cabinets and decorations on phones. Game screenshots remain authentic captures inside HTML/CSS cabinet frames.
+
+The body font is Pixelify Sans, self-hosted from the official Google Fonts repository: https://github.com/google/fonts/tree/main/ofl/pixelifysans. Its OFL licence is in `assets/fonts/PixelifySans-OFL.txt`. Press Start 2P is used for title lettering and cabinet marquees.
+
+`arcade.js` controls one looping HTML audio element. Enter Arcade and the persistent Music switch are explicit start controls. A stored muted preference is respected; loading a page alone never starts sound. The switch reports successful playback, stops immediately when switched off, and guards against pending-play races. Music pauses for background tabs and game navigation. The Motion switch pauses snow and decorative lighting; system reduced-motion settings provide its default.
+
+The soundtrack is “Christmas Special (Chiptune)” by Alex McCulloch (Pro Sensory), released as CC0. Details, original source and processing are in `assets/audio/CREDITS.md` and `assets/audio/provenance.json`. The soundtrack is a composed, released recording; it is not a procedural note generator.

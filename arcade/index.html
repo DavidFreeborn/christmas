@@ -3,133 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2e8">
-  <meta name="description" content="Play the games from the Computational Philosophy Lab’s Christmas Hackathon 2026: Snow Globe, Tree Game, Gravitational Harp and Christmas Wars.">
+  <meta name="theme-color" content="#090f28">
+  <meta name="description" content="Christmas Arcade. Play the games from the CPL Christmas Hackathon 2026.">
   <title>Christmas Arcade | Computational Philosophy Lab</title>
   <link rel="canonical" href="https://davidfreeborn.github.io/christmas-wars/arcade/">
   <link rel="icon" type="image/png" href="assets/cpl-pixel.png">
   <link rel="preload" href="assets/fonts/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261213-4">
+  <link rel="preload" href="assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261213-5">
+  <script src="arcade.js?v=20261213-5" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Christmas Arcade | Computational Philosophy Lab">
   <meta property="og:description" content="From the CPL Christmas Hackathon 2026.">
   <meta property="og:url" content="https://davidfreeborn.github.io/christmas-wars/arcade/">
-  <meta property="og:image" content="https://davidfreeborn.github.io/christmas-wars/arcade/assets/christmas-arcade.webp">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="A snowy red arcade cabinet beside a decorated Christmas tree.">
+  <meta property="og:image" content="https://davidfreeborn.github.io/christmas-wars/arcade/assets/arcade-world.webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="A richly decorated pixel-art Christmas arcade, with glowing cabinets, trees and presents.">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="effects-paused">
   <a class="skip-link" href="#games">Skip to games</a>
-  <div class="page">
-    <header class="masthead">
-      <a class="lab-brand" href="https://cpl.sites.northeastern.edu/">
-        <img src="assets/cpl-pixel.png" width="200" height="149" alt="">
-        <span>Computational<br>Philosophy Lab</span>
-      </a>
-      <nav aria-label="CPL links">
-        <a href="https://cpl.sites.northeastern.edu/">The Lab</a>
-        <a href="https://computationalphilosopher.substack.com/">CPL blog <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="masthead">
+      <a class="lab-brand" href="https://cpl.sites.northeastern.edu/"><span class="logo-tile"><img src="assets/cpl-pixel.png" width="200" height="149" alt=""></span><span>Computational<br>Philosophy Lab</span></a>
+      <nav aria-label="CPL links"><a href="https://cpl.sites.northeastern.edu/">The Lab</a><a href="https://computationalphilosopher.substack.com/">CPL blog ↗</a></nav>
+      <div class="arcade-switches" aria-label="Arcade settings">
+        <button id="music-toggle" type="button" aria-label="Music" aria-pressed="false" title="Play Christmas music"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor"/><path class="sound-waves" d="M14 6h2v8h-2M18 3h2v14h-2" fill="currentColor"/></svg><span>Music</span><span data-state aria-hidden="true">OFF</span></button>
+        <button id="motion-toggle" type="button" aria-label="Motion" aria-pressed="true" title="Pause snowfall and lights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 0h4v4h4v4h4v4h-4v4h-4v4H8v-4H4v-4H0V8h4V4h4z" fill="currentColor"/><path d="M8 6h4v8H8zM6 8h8v4H6z" fill="#0b1230"/></svg><span>Motion</span><span data-state aria-hidden="true">ON</span></button>
+      </div>
+    </div>
+    <div class="header-lights" aria-hidden="true"></div>
+  </header>
 
-    <main>
-      <section class="intro" aria-labelledby="arcade-title">
-        <div class="intro-garland" aria-hidden="true"></div>
-        <div class="intro-copy">
-          <h1 id="arcade-title"><span class="christmas-word">Christmas</span> <span class="arcade-word">Arcade</span></h1>
-          <p class="lede">From the CPL <span class="event-name">Christmas Hackathon 2026</span></p>
-        </div>
-        <img class="intro-art" src="assets/arcade-hero.webp" width="1536" height="1024" fetchpriority="high" alt="A snowy red arcade cabinet beside a Christmas tree, in pixel art.">
-      </section>
+  <main class="page">
+    <section class="intro" aria-labelledby="arcade-title">
+      <picture class="arcade-world"><source media="(max-width: 640px)" srcset="assets/arcade-world-mobile.webp"><img src="assets/arcade-world.webp" width="1672" height="941" fetchpriority="high" alt=""></picture>
+      <div class="intro-copy">
+        <h1 id="arcade-title"><span class="christmas-word">Christmas</span> <span class="arcade-word">Arcade</span></h1>
+        <p class="lede">From the CPL <span class="event-name">Christmas Hackathon 2026</span></p>
+        <button id="enter-arcade" class="enter-button" type="button" aria-label="Enter arcade with Christmas music"><span class="start-arrow" aria-hidden="true">▶</span> Enter arcade <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2zM14 6h2v8h-2M18 3h2v14h-2" fill="currentColor"/></svg></button>
+      </div>
+      <span class="pixel-spark spark-one" aria-hidden="true"></span><span class="pixel-spark spark-two" aria-hidden="true"></span><span class="pixel-spark spark-three" aria-hidden="true"></span>
+    </section>
 
-      <section class="games" id="games" aria-label="Christmas Hackathon games">
-        <article class="game" aria-labelledby="snow-title">
-          <a class="game-preview snow-preview" href="./games/snow-globe/" aria-label="Play Snow Globe">
-            <img src="assets/snow-globe.webp" width="1000" height="735" alt="A snowy village inside the Snow Globe game." decoding="async">
-          </a>
-          <div class="game-heading">
-            <div>
-              <h2 id="snow-title">Snow Globe</h2>
-              <p class="creator"><a href="https://github.com/AspectHeat">James (Jay) Robbins</a></p>
-            </div>
-            <a class="play-link" href="./games/snow-globe/" aria-label="Play Snow Globe">Play <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="game-description">Roll snowballs, build a snowman, and shake up a blizzard.</p>
-          <details class="phone-play">
-            <summary>Play on your phone</summary>
-            <div class="phone-content">
-              <a class="qr-link" href="./games/snow-globe/" aria-label="Open Snow Globe on this device">
-                <img src="assets/snow-globe-qr.svg" width="183" height="183" alt="QR code linking directly to Snow Globe.">
-              </a>
-              <div>
-                <p>Scan, then tilt your phone to play.</p>
-                <a href="./games/snow-globe/">Open on this device <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </details>
-        </article>
+    <section class="games" id="games" aria-label="Christmas Hackathon games">
+<article class="game cabinet cabinet--red" aria-labelledby="snow-title">
+        <div class="cabinet-marquee"><h2 id="snow-title">Snow Globe</h2><p class="creator"><a href="https://github.com/AspectHeat">James (Jay) Robbins</a></p></div>
+        <a class="game-preview snow-preview" data-game-link href="./games/snow-globe/" aria-label="Play Snow Globe"><img src="assets/snow-globe.webp" width="1000" height="735" alt="A snowy village inside the Snow Globe game." decoding="async"></a>
+        <a class="cabinet-controls play-link" data-game-link href="./games/snow-globe/" aria-label="Play Snow Globe"><span class="joystick" aria-hidden="true"><i></i></span><span class="play-button">Play <span aria-hidden="true">▶</span></span><span class="arcade-buttons" aria-hidden="true"><i></i><i></i></span></a>
+        <div class="cabinet-note"><p class="game-description">Roll snowballs, build a snowman, and shake up a blizzard.</p><details class="phone-play"><summary>Play on your phone</summary><div class="phone-content"><a class="qr-link" data-game-link href="./games/snow-globe/" aria-label="Open Snow Globe on this device"><img src="assets/snow-globe-qr.svg" width="183" height="183" alt="QR code linking directly to Snow Globe."></a><div><p>Scan, then tilt your phone to play.</p><a data-game-link href="./games/snow-globe/">Open on this device ↗</a></div></div></details></div>
+        <div class="cabinet-base" aria-hidden="true"><span class="coin-slot"></span><span class="vent"></span><span class="cabinet-star"></span></div>
+      </article>
+<article class="game cabinet cabinet--green" aria-labelledby="tree-title">
+        <div class="cabinet-marquee"><h2 id="tree-title">Tree Game</h2><p class="creator">George Little</p></div>
+        <a class="game-preview tree-preview" data-game-link href="https://claude.ai/artifact/XikvcMJMKitPgrUhEfAN3d" aria-label="Play Tree Game"><img src="assets/tree-game.webp" width="601" height="750" alt="A snow-covered tree on a winter night in Tree Game." decoding="async"><img src="assets/tree-game-spring.webp" width="601" height="750" alt="An ink drawing of a spring tree in Tree Game." decoding="async"></a>
+        <a class="cabinet-controls play-link" data-game-link href="https://claude.ai/artifact/XikvcMJMKitPgrUhEfAN3d" aria-label="Play Tree Game"><span class="joystick" aria-hidden="true"><i></i></span><span class="play-button">Play <span aria-hidden="true">▶</span></span><span class="arcade-buttons" aria-hidden="true"><i></i><i></i></span></a>
+        <div class="cabinet-note"><p class="game-description">Grow a tree with a personality. Change its temperament, season and weather.</p></div>
+        <div class="cabinet-base" aria-hidden="true"><span class="coin-slot"></span><span class="vent"></span><span class="cabinet-star"></span></div>
+      </article>
+<article class="game cabinet cabinet--blue" aria-labelledby="harp-title">
+        <div class="cabinet-marquee"><h2 id="harp-title">Gravitational Harp</h2><p class="creator"><a href="https://www.davidpeterwallisfreeborn.com/">David Freeborn</a></p></div>
+        <a class="game-preview harp-preview" data-game-link href="https://davidfreeborn.github.io/interactive-visualizers/gravitational-harp/" aria-label="Play Gravitational Harp"><img src="assets/gravitational-harp.webp" width="700" height="630" alt="Planets and strings in Gravitational Harp." loading="lazy" decoding="async"></a>
+        <a class="cabinet-controls play-link" data-game-link href="https://davidfreeborn.github.io/interactive-visualizers/gravitational-harp/" aria-label="Play Gravitational Harp"><span class="joystick" aria-hidden="true"><i></i></span><span class="play-button">Play <span aria-hidden="true">▶</span></span><span class="arcade-buttons" aria-hidden="true"><i></i><i></i></span></a>
+        <div class="cabinet-note"><p class="game-description">Compose a solar system and let its planets pluck the strings.</p></div>
+        <div class="cabinet-base" aria-hidden="true"><span class="coin-slot"></span><span class="vent"></span><span class="cabinet-star"></span></div>
+      </article>
+<article class="game cabinet cabinet--purple" aria-labelledby="wars-title">
+        <div class="cabinet-marquee"><h2 id="wars-title">Christmas Wars</h2><p class="creator"><a href="https://www.davidpeterwallisfreeborn.com/">David Freeborn</a></p></div>
+        <a class="game-preview wars-preview" data-game-link href="https://davidfreeborn.github.io/christmas-wars/" aria-label="Play Christmas Wars"><img src="assets/christmas-wars.webp" width="1120" height="508" alt="The winter battlefield in Christmas Wars." loading="lazy" decoding="async"></a>
+        <a class="cabinet-controls play-link" data-game-link href="https://davidfreeborn.github.io/christmas-wars/" aria-label="Play Christmas Wars"><span class="joystick" aria-hidden="true"><i></i></span><span class="play-button">Play <span aria-hidden="true">▶</span></span><span class="arcade-buttons" aria-hidden="true"><i></i><i></i></span></a>
+        <div class="cabinet-note"><p class="game-description">Lead the North Pole’s army against Krampus in a festive strategy game.</p></div>
+        <div class="cabinet-base" aria-hidden="true"><span class="coin-slot"></span><span class="vent"></span><span class="cabinet-star"></span></div>
+      </article>
+    </section>
 
-        <article class="game" aria-labelledby="tree-title">
-          <a class="game-preview tree-preview" href="https://claude.ai/artifact/XikvcMJMKitPgrUhEfAN3d" aria-label="Play Tree Game">
-            <img src="assets/tree-game.webp" width="601" height="750" alt="A snow-covered tree on a winter night in Tree Game." decoding="async">
-            <img src="assets/tree-game-spring.webp" width="601" height="750" alt="An ink drawing of a spring tree in Tree Game." decoding="async">
-          </a>
-          <div class="game-heading">
-            <div>
-              <h2 id="tree-title">Tree Game</h2>
-              <p class="creator">George Little</p>
-            </div>
-            <a class="play-link" href="https://claude.ai/artifact/XikvcMJMKitPgrUhEfAN3d" aria-label="Play Tree Game">Play <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="game-description">Grow a tree with a personality. Change its temperament, season and weather.</p>
-        </article>
+    <section class="coming-soon" aria-labelledby="coming-title">
+      <img src="assets/arcade-hero.webp" width="1536" height="1024" loading="lazy" alt="" class="coming-art">
+      <div><h2 id="coming-title">Still under the tree</h2><p>A Christmas tree game by <a href="https://www.alicehelliwell.com/">Alice C Helliwell</a>.</p></div><p class="coming-status">Coming soon</p>
+    </section>
+  </main>
 
-        <article class="game" aria-labelledby="harp-title">
-          <a class="game-preview harp-preview" href="https://davidfreeborn.github.io/interactive-visualizers/gravitational-harp/" aria-label="Play Gravitational Harp">
-            <img src="assets/gravitational-harp.webp" width="700" height="630" alt="Planets and strings in Gravitational Harp." loading="lazy" decoding="async">
-          </a>
-          <div class="game-heading">
-            <div>
-              <h2 id="harp-title">Gravitational Harp</h2>
-              <p class="creator"><a href="https://www.davidpeterwallisfreeborn.com/">David Freeborn</a></p>
-            </div>
-            <a class="play-link" href="https://davidfreeborn.github.io/interactive-visualizers/gravitational-harp/" aria-label="Play Gravitational Harp">Play <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="game-description">Compose a solar system and let its planets pluck the strings.</p>
-        </article>
-
-        <article class="game" aria-labelledby="wars-title">
-          <a class="game-preview" href="https://davidfreeborn.github.io/christmas-wars/" aria-label="Play Christmas Wars">
-            <img src="assets/christmas-wars.webp" width="1120" height="508" alt="The winter battlefield in Christmas Wars." loading="lazy" decoding="async">
-          </a>
-          <div class="game-heading">
-            <div>
-              <h2 id="wars-title">Christmas Wars</h2>
-              <p class="creator"><a href="https://www.davidpeterwallisfreeborn.com/">David Freeborn</a></p>
-            </div>
-            <a class="play-link" href="https://davidfreeborn.github.io/christmas-wars/" aria-label="Play Christmas Wars">Play <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="game-description">Lead the North Pole’s army against Krampus in a festive strategy game.</p>
-        </article>
-      </section>
-
-      <section class="coming-soon" aria-labelledby="coming-title">
-        <div class="coming-heading">
-          <span class="coming-star" aria-hidden="true">✦</span>
-          <div>
-            <h2 id="coming-title">Still under the tree</h2>
-            <p>A Christmas tree game by <a href="https://www.alicehelliwell.com/">Alice C Helliwell</a>.</p>
-          </div>
-        </div>
-        <p class="coming-status">Coming soon</p>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p><a href="https://cpl.sites.northeastern.edu/">Computational Philosophy Lab</a><span class="footer-separator" aria-hidden="true"> · </span><span>Northeastern University London</span></p>
-    </footer>
-  </div>
+  <footer class="footer"><p><a href="https://cpl.sites.northeastern.edu/">Computational Philosophy Lab</a><span aria-hidden="true"> · </span>Northeastern University London</p><p class="music-credit">Music: <a href="https://opengameart.org/content/christmas-special-chiptune">Christmas Special</a> by Alex McCulloch</p></footer>
+  <p id="sound-status" class="sound-status" role="status" aria-live="polite"></p>
+  <audio id="arcade-music" loop preload="none"><source src="assets/audio/christmas-chiptune.mp3" type="audio/mpeg"></audio>
+  <noscript><p class="no-script">Games work directly. Enable JavaScript for the music and snowfall controls.</p></noscript>
 </body>
 </html>

@@ -43,7 +43,8 @@ The “Still under the tree” row credits Alice C Helliwell and links to her we
 | `assets/tree-game.webp`, `assets/tree-game-spring.webp` | Actual screenshots of George’s Tree Game, showing a winter tree and a spring tree. |
 | `assets/gravitational-harp.webp` | Actual screenshot of David’s Gravitational Harp. |
 | `assets/christmas-wars.webp` | Actual screenshot of David’s Christmas Wars. |
-| `assets/christmas-arcade.webp` | Generated pixel-art hero created for this showcase, depicting a snowy red arcade cabinet and decorated tree. It is also the social sharing image. |
+| `assets/arcade-hero.webp` | Generated pixel-art hero created for this showcase, depicting a snowy red arcade cabinet and decorated tree, with a transparent background. |
+| `assets/christmas-arcade.webp` | The original cream-background version of the hero, used for social sharing previews. |
 | `assets/snow-globe-qr.svg`, `assets/snow-globe-qr.png` | Static QR codes generated for the hosted Snow Globe URL above. |
 
-Game screenshots were cropped and resized for the gallery. Original or intermediate captures may also be present in `assets/`; the landing page references the final filenames listed above.
+Game screenshots were cropped and resized for the gallery.

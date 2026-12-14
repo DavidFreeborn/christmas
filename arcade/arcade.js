@@ -11,6 +11,18 @@
     const games = document.getElementById("games");
     const phonePlayButton = document.getElementById("phone-play-button");
     const phoneDialog = document.getElementById("phone-dialog");
+    const copyPhoneLink = document.getElementById("copy-phone-link");
+    const phoneCopyStatus = document.getElementById("phone-copy-status");
+
+    copyPhoneLink?.addEventListener("click", async () => {
+      const url = new URL("./games/snow-globe/", window.location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (phoneCopyStatus) phoneCopyStatus.textContent = "Link copied.";
+      } catch {
+        if (phoneCopyStatus) phoneCopyStatus.textContent = url;
+      }
+    });
 
     phonePlayButton?.addEventListener("click", () => {
       if (phoneDialog && !phoneDialog.open) phoneDialog.showModal();

@@ -220,3 +220,16 @@ body{background:#0a1329;background-image:radial-gradient(ellipse at 0 55%,#173b3
  #music-toggle[data-playback="waiting"] [data-state]{font-size:12px;letter-spacing:-.05em}
 }
 @media(forced-colors:active),print{.arcade-bottom{display:none}}
+
+/* QR on desktop; on a touch device go directly to the game. */
+.phone-direct-control{display:none;text-decoration:none;white-space:nowrap}
+.phone-qr-control{font-size:17px;white-space:nowrap;gap:6px;padding-inline:7px}
+.phone-dialog-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.copy-phone-link{min-height:46px;padding:8px 13px;border:2px solid var(--gold);background:#1b2c48;color:var(--gold);font:20px/1.2 var(--body)}
+.copy-phone-link:hover{background:#2a4162}
+.phone-dialog .phone-copy-status{margin:12px 0 0;overflow-wrap:anywhere;font-size:16px;user-select:text}
+.phone-copy-status:empty{display:none}
+@media(hover:none) and (any-pointer:coarse){
+ .phone-qr-control{display:none}
+ .phone-direct-control{display:inline-flex}
+}

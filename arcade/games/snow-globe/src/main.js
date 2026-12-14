@@ -13,11 +13,12 @@ const CFG = {
   startR: 0.3, maxR: 1.35, snowDepth: 0.16, pack: 0.85, visDepth: 0.2,
   gridN: 128, targets: [0.95, 0.7, 0.48],
   shakeCooldown: 6, shakeShrink: 0.9, introTime: 2.4,
-  gyroRange: 22, // degrees of phone tilt for full globe tilt
+  gyroRange: 14, // Normal; 22 degrees was the original sensitivity
 };
 
 const $ = (id) => document.getElementById(id);
-const isTouch = matchMedia('(pointer: coarse)').matches;
+const isTouch = matchMedia('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints > 0 && matchMedia('(hover: none)').matches);
 document.body.classList.toggle('touch', isTouch);
 const sound = new Sound();
 $('muteBtn').classList.toggle('muted', sound.muted);
@@ -381,7 +382,43 @@ function startLevel(i) {
 const keys = new Set();
 const ptr = { x: 0, y: 0, active: false };
 const joy = { active: false, id: -1, ox: 0, oy: 0, x: 0, y: 0 };
-const gyro = { active: false, beta: 0, gamma: 0, b0: 0, g0: 0, calibrated: false };
+const gyro = { active: false, beta: 0, gamma: 0, b0: 0, g0: 0, angle: 0, calibrated: false, source: '', relativeAt: -Infinity };
+const sensitivities = [
+  { name: 'Low', range: 22 }, // Jay's original setting
+  { name: 'Normal', range: 14 },
+  { name: 'High', range: 8 },
+];
+let sensitivityIndex = 1;
+try {
+  const stored = localStorage.getItem('snowglobe-tilt-sensitivity');
+  const index = sensitivities.findIndex(s => s.name === stored);
+  if (index >= 0) sensitivityIndex = index;
+} catch {}
+function renderSensitivity() {
+  const s = sensitivities[sensitivityIndex];
+  CFG.gyroRange = s.range;
+  $('sensitivityLabel').textContent = s.name;
+  $('sensitivityBtn').setAttribute('aria-label', 'Tilt sensitivity: ' + s.name + '. Tap to change.');
+}
+renderSensitivity();
+$('sensitivityBtn').addEventListener('click', () => {
+  sensitivityIndex = (sensitivityIndex + 1) % sensitivities.length;
+  renderSensitivity();
+  try { localStorage.setItem('snowglobe-tilt-sensitivity', sensitivities[sensitivityIndex].name); } catch {}
+});
+function tiltStatus(message, mode) {
+  if (!isTouch) return;
+  const status = $('tiltStatus');
+  if (status.textContent !== message) status.textContent = message;
+  status.dataset.state = mode;
+  const ready = mode === 'active';
+  const recenter = $('recenterBtn');
+  recenter.dataset.ready = String(ready);
+  recenter.title = ready ? 'Recenter tilt' : 'Enable tilt controls';
+  recenter.setAttribute('aria-label', recenter.title);
+}
+const screenAngle = () => ((Number(screen.orientation?.angle ?? window.orientation ?? 0) % 360) + 360) % 360;
+const angleDelta = (value, zero) => ((value - zero + 540) % 360) - 180;
 
 addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
@@ -406,45 +443,105 @@ canvas.addEventListener('pointermove', (e) => {
   }
 });
 canvas.addEventListener('pointerdown', (e) => {
-  if (e.pointerType !== 'mouse' && !gyro.active) {
+  if (e.pointerType !== 'mouse' && !joy.active) {
     Object.assign(joy, { active: true, id: e.pointerId, ox: e.clientX, oy: e.clientY, x: 0, y: 0 });
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
   }
 });
 const endJoy = (e) => { if (e.pointerId === joy.id) joy.active = false; };
 canvas.addEventListener('pointerup', endJoy);
 canvas.addEventListener('pointercancel', endJoy);
+canvas.addEventListener('lostpointercapture', endJoy);
 document.addEventListener('mouseleave', () => { ptr.active = false; });
 
 function onOrient(e) {
-  if (e.beta == null || e.gamma == null) return;
-  gyro.beta = e.beta; gyro.gamma = e.gamma;
-  if (!gyro.active) { gyro.active = true; $('recenterBtn').classList.remove('hidden'); }
+  if (document.hidden || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+  // Prefer relative orientation. Some browsers deliver only the absolute event.
+  const source = e.type === 'deviceorientationabsolute' ? 'absolute' : 'relative';
+  const now = performance.now();
+  if (source === 'relative') gyro.relativeAt = now;
+  else if (now - gyro.relativeAt < 1000) return;
+  const angle = screenAngle();
+  if (!gyro.active || gyro.source !== source || gyro.angle !== angle) gyro.calibrated = false;
+  gyro.beta = e.beta;
+  gyro.gamma = e.gamma;
+  gyro.angle = angle;
+  gyro.source = source;
+  gyro.active = true;
   if (!gyro.calibrated) calibrate();
+  tiltStatus('Tilt active', 'active');
 }
-function calibrate() { gyro.b0 = gyro.beta; gyro.g0 = gyro.gamma; gyro.calibrated = gyro.active; }
+function calibrate() {
+  gyro.b0 = gyro.beta;
+  gyro.g0 = gyro.gamma;
+  gyro.angle = screenAngle();
+  gyro.calibrated = gyro.active;
+}
 let lastMotionShake = 0;
 function onMotion(e) {
+  if (document.hidden) return;
+  const valid = (v) => v && [v.x, v.y, v.z].every(Number.isFinite);
   const a = e.acceleration;
   let m = 0;
-  if (a && a.x != null) m = Math.hypot(a.x, a.y, a.z);
-  else if (e.accelerationIncludingGravity) {
-    const g = e.accelerationIncludingGravity; m = Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81) * 1.3;
+  if (valid(a)) m = Math.hypot(a.x, a.y, a.z);
+  else if (valid(e.accelerationIncludingGravity)) {
+    const g = e.accelerationIncludingGravity;
+    m = Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81) * 1.3;
   }
   if (m > 21 && clock - lastMotionShake > 1) { lastMotionShake = clock; doShake(); }
 }
+let permissionPending = false, motionCheck = 0;
 function enableMotion() {
-  const DOE = window.DeviceOrientationEvent, DME = window.DeviceMotionEvent;
-  const listen = () => {
-    addEventListener('deviceorientation', onOrient);
-    addEventListener('devicemotion', onMotion);
-  };
-  // iOS asks for permission; both requests must start inside the tap.
-  if (DOE && typeof DOE.requestPermission === 'function') {
-    const reqs = [DOE.requestPermission()];
-    if (DME && typeof DME.requestPermission === 'function') reqs.push(DME.requestPermission());
-    Promise.all(reqs).then((r) => { if (r[0] === 'granted') listen(); }).catch(() => {});
-  } else listen();
+  if (!isTouch || permissionPending) return;
+  if (!window.isSecureContext) {
+    tiltStatus('Open the HTTPS game link to use tilt. Drag to steer.', 'unavailable');
+    return;
+  }
+  permissionPending = true;
+  gyro.active = false; gyro.calibrated = false; gyro.relativeAt = -Infinity;
+  tiltStatus('Checking motion access…', 'waiting');
+  const attempt = ++motionCheck;
+  // Both requests start synchronously from a tap. Failure of either must
+  // not prevent the other from working.
+  function request(api) {
+    try {
+      return typeof api?.requestPermission === 'function'
+        ? Promise.resolve(api.requestPermission()).then(r => r === 'granted', () => false)
+        : Promise.resolve(true);
+    } catch { return Promise.resolve(false); }
+  }
+  const orientation = request(window.DeviceOrientationEvent);
+  const motion = request(window.DeviceMotionEvent);
+  orientation.then(granted => {
+    if (attempt !== motionCheck) return;
+    permissionPending = false;
+    if (granted) {
+      addEventListener('deviceorientation', onOrient);
+      addEventListener('deviceorientationabsolute', onOrient);
+      setTimeout(() => {
+        if (attempt === motionCheck && !gyro.active) {
+          tiltStatus('No tilt signal. Drag to steer or tap the crosshair to retry.', 'unavailable');
+        }
+      }, 1800);
+    } else {
+      removeEventListener('deviceorientation', onOrient);
+      removeEventListener('deviceorientationabsolute', onOrient);
+      tiltStatus('Tilt permission denied. Drag to steer or tap the crosshair to retry.', 'unavailable');
+    }
+  });
+  motion.then(granted => {
+    if (attempt !== motionCheck) return;
+    if (granted) addEventListener('devicemotion', onMotion);
+    else removeEventListener('devicemotion', onMotion);
+  });
 }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    gyro.active = false; gyro.calibrated = false; gyro.relativeAt = -Infinity;
+    joy.active = false;
+    tiltStatus('Waiting for tilt signal…', 'waiting');
+  }
+});
 
 const clamp1 = (v) => Math.max(-1, Math.min(1, v));
 const dead = (v, d) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d));
@@ -456,14 +553,18 @@ function readInput() {
   if (keys.has('arrowup') || keys.has('w')) ky -= 1;
   if (keys.has('arrowdown') || keys.has('s')) ky += 1;
   if (kx || ky) { const l = Math.hypot(kx, ky); return [kx / l, ky / l]; }
-  if (gyro.active) {
-    const db = gyro.beta - gyro.b0, dg = gyro.gamma - gyro.g0;
-    const ang = (screen.orientation && screen.orientation.angle) ?? window.orientation ?? 0;
-    let sx = dg, sy = db;
-    if (ang === 90) { sx = db; sy = -dg; } else if (ang === -90 || ang === 270) { sx = -db; sy = dg; }
-    return [clamp1(sx / CFG.gyroRange), clamp1(sy / CFG.gyroRange)];
-  }
+  // A finger can override tilt immediately, including on devices with unreliable sensors.
   if (joy.active) return [clamp1(dead(joy.x, 0.08)), clamp1(dead(joy.y, 0.08))];
+  if (gyro.active && gyro.calibrated) {
+    if (gyro.angle !== screenAngle()) return [0, 0];
+    const db = angleDelta(gyro.beta, gyro.b0), dg = angleDelta(gyro.gamma, gyro.g0);
+    const ang = gyro.angle;
+    let sx = dg, sy = db;
+    if (ang === 90) { sx = db; sy = -dg; }
+    else if (ang === 180) { sx = -dg; sy = -db; }
+    else if (ang === 270) { sx = -db; sy = dg; }
+    return [dead(clamp1(sx / CFG.gyroRange), 0.03), dead(clamp1(sy / CFG.gyroRange), 0.03)];
+  }
   if (ptr.active) return [clamp1(dead(ptr.x, 0.05) / 0.6), clamp1(dead(ptr.y, 0.05) / 0.6)];
   return [0, 0];
 }
@@ -682,7 +783,11 @@ function toggleMute() { sound.setMuted(!sound.muted); $('muteBtn').classList.tog
 
 $('muteBtn').addEventListener('click', () => { sound.init(); toggleMute(); });
 $('shakeBtn').addEventListener('click', () => doShake());
-$('recenterBtn').addEventListener('click', () => { calibrate(); toast('Tilt recentred'); });
+$('recenterBtn').addEventListener('click', () => {
+  if (!gyro.active) { enableMotion(); return; }
+  calibrate();
+  toast('Tilt recentred');
+});
 $('startBtn').addEventListener('click', () => {
   sound.init();
   enableMotion();
@@ -721,9 +826,8 @@ function updateHud() {
 // QR code so people can join on their phones.
 function setupQr() {
   if (!/^https?:/.test(location.protocol) || !window.QRCode) return;
-  const url = location.href.split('#')[0];
+  const url = new URL(location.pathname, location.origin).href;
   new window.QRCode($('qr'), { text: url, width: 208, height: 208, colorDark: '#0b1230', colorLight: '#ffffff' });
-  $('qrUrl').textContent = url.replace(/^https?:\/\//, '');
   $('qrBox').classList.remove('hidden');
 }
 if (window.QRCode) setupQr(); else addEventListener('load', setupQr);

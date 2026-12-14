@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" href="assets/cpl-pixel.png">
   <link rel="preload" href="assets/fonts/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261213-9">
-  <script src="arcade.js?v=20261213-9" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261214-10">
+  <script src="arcade.js?v=20261214-10" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Christmas Arcade | Computational Philosophy Lab">
   <meta property="og:description" content="From the CPL Christmas Hackathon 2026.">
@@ -53,11 +53,11 @@
     <div class="arcade-canopy" aria-hidden="true"><div class="bulb-string bank-lights" data-arcade-bulbs data-bulb-count="40"></div></div>
     <section class="games" id="games" aria-label="Christmas Hackathon games">
 <article class="game cabinet cabinet--red" aria-labelledby="snow-title">
-        <div class="cabinet-marquee"><div class="marquee-bulbs" data-arcade-bulbs data-bulb-count="12" aria-hidden="true"></div><h2 id="snow-title">Snow Globe</h2><p class="creator"><a href="https://github.com/AspectHeat">James (Jay) Robbins</a></p></div>
+        <div class="cabinet-marquee"><div class="marquee-bulbs" data-arcade-bulbs data-bulb-count="12" aria-hidden="true"></div><h2 id="snow-title">Snow Globe</h2><p class="creator"><a href="https://github.com/AspectHeat/snow-globe">James (Jay) Robbins</a></p></div>
         <a class="game-preview snow-preview" data-game-link href="./games/snow-globe/" aria-label="Play Snow Globe"><img src="assets/snow-globe.webp" width="1000" height="735" alt="A snowy village inside the Snow Globe game." decoding="async"></a>
         <a class="cabinet-controls play-link" data-game-link href="./games/snow-globe/" aria-label="Play Snow Globe"><span class="joystick" aria-hidden="true"><i></i></span><span class="play-button">Play <span aria-hidden="true">▶</span></span><span class="arcade-buttons" aria-hidden="true"><i></i><i></i></span></a>
         <div class="cabinet-note"><p class="game-description">Roll snowballs, build a snowman, and shake up a blizzard.</p></div>
-        <div class="cabinet-base"><span class="coin-slot" aria-hidden="true"></span><button id="phone-play-button" class="phone-button" type="button" aria-haspopup="dialog" aria-controls="phone-dialog" aria-label="Play Snow Globe on your phone"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7v7H0zm2 2v3h3V2zM9 0h7v7H9zm2 2v3h3V2zM0 9h7v7H0zm2 2v3h3v-3zM9 9h3v3H9zm4 0h3v2h-3zm0 4h3v3h-3zm-4 0h2v3H9z" fill-rule="evenodd"/></svg>Phone</button><span class="cabinet-star" aria-hidden="true"></span></div>
+        <div class="cabinet-base"><span class="coin-slot" aria-hidden="true"></span><button id="phone-play-button" class="phone-button phone-qr-control" type="button" aria-haspopup="dialog" aria-controls="phone-dialog" aria-label="Show Snow Globe phone QR code"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7v7H0zm2 2v3h3V2zM9 0h7v7H9zm2 2v3h3V2zM0 9h7v7H0zm2 2v3h3v-3zM9 9h3v3H9zm4 0h3v2h-3zm0 4h3v3h-3zm-4 0h2v3H9z" fill-rule="evenodd"/></svg>Phone QR</button><a class="phone-button phone-direct-control" data-game-link href="./games/snow-globe/" aria-label="Play Snow Globe with phone tilt controls"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 1h10v14H3zM5 3h6v9H5zm2 10h2v1H7z"/></svg>Tilt play</a><span class="cabinet-star" aria-hidden="true"></span></div>
       </article>
 <article class="game cabinet cabinet--green" aria-labelledby="tree-title">
         <div class="cabinet-marquee"><div class="marquee-bulbs" data-arcade-bulbs data-bulb-count="12" aria-hidden="true"></div><h2 id="tree-title">Tree Game</h2><p class="creator">George Little</p></div>
@@ -116,8 +116,8 @@
     <form method="dialog"><button class="dialog-close" aria-label="Close phone QR code" autofocus>Close <span aria-hidden="true">×</span></button></form>
     <h2 id="phone-title">Snow Globe<br>on your phone</h2>
     <a class="qr-link" data-game-link href="./games/snow-globe/" aria-label="Open Snow Globe on this device"><img src="assets/snow-globe-qr.svg" width="244" height="244" alt="QR code linking directly to Snow Globe."></a>
-    <p>Scan, then tilt your phone to play.</p>
-    <a class="dialog-play" data-game-link href="./games/snow-globe/">Play on this device <span aria-hidden="true">↗</span></a>
+    <p>Scan with your phone’s camera, then tap Start and allow motion access.</p>
+    <div class="phone-dialog-actions"><a class="dialog-play" data-game-link href="./games/snow-globe/">Play here <span aria-hidden="true">↗</span></a><button id="copy-phone-link" class="copy-phone-link" type="button">Copy link</button></div><p id="phone-copy-status" class="phone-copy-status" role="status" aria-live="polite"></p>
   </dialog>
 
   <footer class="footer"><p><a href="https://cpl.sites.northeastern.edu/">Computational Philosophy Lab</a><span aria-hidden="true"> · </span>Northeastern University London</p><p class="music-credit"><a href="https://timbeek.com/royalty-free-music/8bit-jingle-bells">8Bit Jingle Bells</a> by Tim Beek · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="assets/audio/CREDITS.md">Audio credits</a></p></footer>

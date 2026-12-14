@@ -1,5 +1,5 @@
 // Surface module/network/graphics failures instead of leaving a permanent loader.
-import('./main.js').catch((error) => {
+import('./main.js?v=20261214-1').catch((error) => {
   console.error('Snow Globe could not start:', error);
   const loading = document.getElementById('loading');
   loading.className = 'load-error';

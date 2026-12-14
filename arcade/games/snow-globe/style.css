@@ -193,3 +193,18 @@ kbd {
 .load-error p { font: 400 1rem/1.6 var(--ui); color: var(--muted); }
 .load-error a { color: var(--gold); font: 400 1rem/1.5 var(--ui); text-underline-offset: .2em; }
 @media (max-height: 640px) and (min-aspect-ratio: 1/1) { #title { overflow-y: auto; align-items: flex-start; } .title-card { margin-block: 1rem; } .qr { display: none; } h1 { font-size: 3.5rem; } }
+
+/* Phone motion controls: explicit sensor status, retry/recenter and adjustable gain. */
+.tilt-status{margin:8px 0 0;display:inline-block;max-width:min(100%,360px);padding:.32rem .65rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.75rem;font-weight:700;line-height:1.35}
+.tilt-status[data-state="active"]{color:var(--mint)}
+.tilt-status[data-state="unavailable"]{color:var(--gold)}
+.tilt-sensitivity{width:70px;min-height:43px;padding:4px 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--muted);font:700 .7rem/1.1 var(--ui);cursor:pointer}
+.tilt-sensitivity strong{color:var(--ink);font-size:.8rem;line-height:1.25}
+.tilt-sensitivity:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#recenterBtn[data-ready="false"]{border-color:var(--gold);color:var(--gold)}
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+ body.touch .hud-buttons{flex-direction:row;gap:7px}
+ body.touch .hud-bottom{right:265px;left:16px}
+ body.touch .hud-buttons .round{width:43px;height:43px}
+ body.touch .hud-buttons .round.shake{width:54px;height:54px}
+}

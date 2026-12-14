@@ -16,17 +16,13 @@ The game can be served directly as static files. The arcade deployment uses:
 
 For a local preview, serve the repository root with an HTTP server, then open
 `/arcade/games/snow-globe/`. Use HTTPS on phones so device sensors are available.
-The Start button requests motion access on browsers that require it. Without
-motion access, dragging the screen steers the snowball. Mouse and keyboard
-controls are also preserved. A desktop title-screen QR code is generated from
-the current URL; production should therefore be opened at its permanent HTTPS
-address when sharing this QR code.
+The Start button requests motion access on browsers that require it. On phones, the HUD indicates whether orientation data is arriving, and the crosshair can retry access or recenter tilt. Touch dragging overrides tilt while a finger is held down, even when sensors are available. Mouse and keyboard controls are preserved. The original 22-degree full-tilt setting is now Low; Normal (default) is 14 degrees and High is 8 degrees. A desktop title-screen QR code is generated from the current page address without a query or fragment; it no longer displays the raw hosting URL.
 
 ## Changes for this hosted copy
 
 - Added a small arcade return link and the creator's full name and profile link.
 - Added a short on-screen hint for the existing touch-drag fallback.
-- Kept the original game logic, audio, level design and rendering.
+- Kept the original snowball physics, audio, level design and rendering. Improved the hosted copy’s phone input: separate permission handling, an explicit no-sensor message, a retry/recenter control, a touch-drag override, screen-rotation calibration, and adjustable sensitivity. The original project is linked in the creator credit; Jay’s repository was not modified.
 - Replaced remote Three.js and QRCode.js paths with local, pinned copies.
 - Added a module loader that displays a recovery message if loading or graphics
   initialisation fails instead of leaving the loading screen indefinitely.

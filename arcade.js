@@ -15,7 +15,7 @@
     const phoneCopyStatus = document.getElementById("phone-copy-status");
 
     copyPhoneLink?.addEventListener("click", async () => {
-      const url = new URL("./games/snow-globe/", window.location.href).href;
+      const url = "https://cpl-arcade.github.io/arcade/games/snow-globe/";
       try {
         await navigator.clipboard.writeText(url);
         if (phoneCopyStatus) phoneCopyStatus.textContent = "Link copied.";

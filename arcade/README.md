@@ -2,7 +2,7 @@
 
 A static showcase for the Computational Philosophy Lab’s Christmas Hackathon 2026. The landing page is `index.html`, with its presentation in `style.css` and images in `assets/`. The marquee contains only the title “Christmas Arcade” and the subtitle “From the CPL Christmas Hackathon 2026”.
 
-- Published page: <https://davidfreeborn.github.io/christmas-wars/arcade/>
+- Published page: <https://cpl-arcade.github.io/arcade/>
 - CPL: <https://cpl.sites.northeastern.edu/>
 - CPL blog: <https://computationalphilosopher.substack.com/>
 
@@ -10,10 +10,10 @@ A static showcase for the Computational Philosophy Lab’s Christmas Hackathon 2
 
 | Game | Verified creator credit | Public profile | Play |
 | --- | --- | --- | --- |
-| Snow Globe | James (Jay) Robbins | [Jay’s original project](https://github.com/AspectHeat/snow-globe) | [Hosted game](https://davidfreeborn.github.io/christmas-wars/arcade/games/snow-globe/) |
+| Snow Globe | James (Jay) Robbins | [Jay’s original project](https://github.com/AspectHeat/snow-globe) | [Hosted game](https://cpl-arcade.github.io/arcade/games/snow-globe/) |
 | Tree Game | George Little | No verified public profile supplied | [Original Claude artifact](https://claude.ai/artifact/XikvcMJMKitPgrUhEfAN3d) |
-| Gravitational Harp | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Gravitational Harp](https://davidfreeborn.github.io/interactive-visualizers/gravitational-harp/) |
-| Christmas Wars | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Christmas Wars](https://davidfreeborn.github.io/christmas-wars/) |
+| Gravitational Harp | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Gravitational Harp](https://cpl-arcade.github.io/arcade/games/gravitational-harp/) |
+| Christmas Wars | David Freeborn | [Personal website](https://www.davidpeterwallisfreeborn.com/) | [Christmas Wars](https://cpl-arcade.github.io/arcade/games/christmas-wars/) |
 | Forthcoming Christmas tree game | Alice C Helliwell | [Personal website](https://www.alicehelliwell.com/) | Awaiting a playable link |
 
 David’s full name is David Peter Wallis Freeborn; the page uses his public byline, David Freeborn. George’s credit is George Little. Add a profile link for him only after verifying that it belongs to this contributor.
@@ -25,10 +25,10 @@ Snow Globe is hosted at `games/snow-globe/`, based on [AspectHeat/snow-globe v1.
 Both `assets/snow-globe-qr.svg` and `assets/snow-globe-qr.png` encode this exact URL:
 
 ```text
-https://davidfreeborn.github.io/christmas-wars/arcade/games/snow-globe/
+https://cpl-arcade.github.io/arcade/games/snow-globe/
 ```
 
-On a desktop, the Phone QR button opens a modal with the QR code, a copy-link button and a direct Play link. On a touch device, Tilt play opens Snow Globe directly without showing a QR code. The creator credit points to Jay’s own source repository. The playable hosted URL remains on the arcade’s GitHub Pages until Jay provides a separately hosted version. If the hosted path changes, regenerate both QR files and update the page links together.
+On a desktop, the Phone QR button opens a modal with the QR code, a copy-link button and a direct Play link. On a touch device, Tilt play opens Snow Globe directly without showing a QR code. The creator credit points to Jay’s own source repository. Snow Globe is served under the CPL Arcade organisation’s HTTPS domain. George’s game remains linked to the original Claude Artifact until an export of the original files is available; no reconstructed version is substituted. The two games by David are also hosted locally. If the hosted path changes, regenerate both QR files and update the page links together.
 
 ## Alice’s reserved place
 

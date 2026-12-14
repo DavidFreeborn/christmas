@@ -10,9 +10,9 @@ creator's game is inferred or added by this hosting work.
 
 ## Play
 
-The game can be served directly as static files. The arcade deployment uses:
+The game can be served directly as static files. The CPL Arcade organisation deployment uses:
 
-`https://davidfreeborn.github.io/christmas-wars/arcade/games/snow-globe/`
+`https://cpl-arcade.github.io/arcade/games/snow-globe/`
 
 For a local preview, serve the repository root with an HTTP server, then open
 `/arcade/games/snow-globe/`. Use HTTPS on phones so device sensors are available.

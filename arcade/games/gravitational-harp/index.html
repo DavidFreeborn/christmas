@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101720">
+  <meta name="description" content="An orbital music box. Listen to planets pluck tuned strings, design your own system, or turn a score into orbits.">
+  <meta property="og:title" content="Gravitational Harp">
+  <meta property="og:description" content="An orbital music box with Keplerian orbits, tuned strings and a score-to-orbit compiler.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cpl-arcade.github.io/arcade/games/gravitational-harp/">
+  <link rel="canonical" href="https://cpl-arcade.github.io/arcade/games/gravitational-harp/">
+  <link rel="icon" type="image/svg+xml" href="./assets/harp.svg">
+  <link rel="preload" href="./assets/garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <title>Gravitational Harp</title>
+</head>
+<body>
+  <a class="skip" href="#instrument">Skip to instrument</a>
+  <div class="page">
+    <header class="topbar">
+      <nav class="tool-navigation" aria-label="Interactive tools">
+        <a href="https://www.davidpeterwallisfreeborn.com/fun/">← Back to Interactive Tools</a>
+      </nav>
+      <nav class="top-actions" aria-label="Project and help">
+        <a class="model-link" href="#model">Model &amp; methodology</a>
+        <button type="button" id="open-project" class="quiet-btn" title="Open a Harp JSON project">Open</button>
+        <button type="button" id="save-project" class="quiet-btn outlined" title="Download the system and draft score as JSON">
+          <span data-icon="download" aria-hidden="true"></span>Save
+        </button>
+        <input type="file" id="project-file" accept=".json,application/json" hidden>
+      </nav>
+    </header>
+
+    <main>
+      <div class="masthead">
+        <div class="header-snow" aria-hidden="true"></div>
+        <h1>Gravitational Harp</h1>
+        <p>Planets pluck tuned strings as they orbit a star.</p>
+      </div>
+
+      <section id="instrument" class="instrument" aria-label="Gravitational Harp instrument" data-mode="listen">
+        <div class="modebar">
+          <div class="tabs" role="tablist" aria-label="Instrument modes">
+            <button type="button" role="tab" id="tab-listen" aria-controls="panel-listen" aria-selected="true" data-mode="listen">Listen</button>
+            <button type="button" role="tab" id="tab-orbits" aria-controls="panel-orbits" aria-selected="false" tabindex="-1" data-mode="orbits">Orbits</button>
+            <button type="button" role="tab" id="tab-score" aria-controls="panel-score" aria-selected="false" tabindex="-1" data-mode="score">Score</button>
+          </div>
+          <div class="mode-actions">
+            <button type="button" id="decorations" class="icon-btn decorations-toggle" aria-label="Christmas decorations" aria-pressed="true" title="Christmas decorations">
+              <span data-icon="snowflake" aria-hidden="true"></span>Decorations
+            </button>
+            <div class="history" role="group" aria-label="Edit history">
+              <button type="button" id="undo" class="icon-btn" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" disabled><span data-icon="undo" aria-hidden="true"></span></button>
+              <button type="button" id="redo" class="icon-btn" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled><span data-icon="redo" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="workspace">
+          <div class="workbench">
+            <canvas id="garland" class="garland" aria-hidden="true" hidden></canvas>
+            <div id="stage" class="stage">
+              <canvas id="sky" role="img" aria-label="Top-down view of the star, planetary orbits, and strings." aria-describedby="sky-description">
+                A star and planets with strings between fixed anchors. Use Orbits to edit the system with labelled controls.
+              </canvas>
+              <p id="sky-description" class="sr-only">The Orbits panel lists all planets and strings and offers keyboard-accessible editing controls.</p>
+              <div class="stage-heading">
+                <span id="stage-caption" class="stage-caption">Orbital score</span>
+                <h2 id="scene-title">First Light</h2>
+              </div>
+              <div class="view-controls">
+                <button type="button" id="fit-view" class="icon-btn" aria-label="Fit orbits to view" title="Fit orbits to view" hidden><span data-icon="fit" aria-hidden="true"></span></button>
+                <button type="button" id="full-view" class="icon-btn" aria-label="Expand instrument" title="Expand instrument"><span data-icon="expand" aria-hidden="true"></span></button>
+              </div>
+              <div class="stage-parts" id="stage-parts" role="group" aria-label="Parts"></div>
+            </div>
+            <div id="notation" class="notation" hidden>
+              <header class="roll-head">
+                <div class="stage-heading">
+                  <span class="stage-caption">Piano roll</span>
+                  <h2 id="roll-title">First Light</h2>
+                </div>
+                <div class="roll-nav">
+                  <label class="sr-only" for="pitch-range">Pitch range</label>
+                  <select id="pitch-range" title="Pitch range">
+                    <option value="33">A1–G♯3</option>
+                    <option value="36">C2–B3</option>
+                    <option value="48">C3–B4</option>
+                    <option value="60" selected>C4–B5</option>
+                    <option value="72">C5–A6</option>
+                  </select>
+                  <button type="button" id="bar-prev" class="icon-btn" aria-label="Previous bar" title="Previous bar"><span data-icon="left" aria-hidden="true"></span></button>
+                  <label class="sr-only" for="bar-choice">Bar</label>
+                  <select id="bar-choice"></select>
+                  <button type="button" id="bar-next" class="icon-btn" aria-label="Next bar" title="Next bar"><span data-icon="right" aria-hidden="true"></span></button>
+                </div>
+              </header>
+              <div class="roll-scroll" id="roll-scroll">
+                <div id="roll-grid" role="grid" aria-label="Note onsets" aria-describedby="roll-hint"></div>
+              </div>
+              <footer class="roll-footer">
+                <p id="roll-hint">Choose a cell to add or remove a pluck. Use the arrow keys to move.</p>
+                <output id="roll-count"></output>
+              </footer>
+            </div>
+            <div class="transport" role="group" aria-label="Playback controls">
+              <div class="transport-buttons">
+                <button type="button" id="play" class="play-btn" title="Play or pause (Space)"><span data-icon="play" aria-hidden="true"></span><span id="play-text">Play</span></button>
+                <button type="button" id="restart" class="icon-btn" aria-label="Restart" title="Restart"><span data-icon="restart" aria-hidden="true"></span></button>
+                <button type="button" id="step" class="icon-btn" aria-label="Next pluck" title="Next pluck"><span data-icon="step" aria-hidden="true"></span></button>
+              </div>
+              <div class="timeline">
+                <div id="transport-metadata"><span id="beat-display">Bar 1</span><span id="time-display">0:00 / 0:14</span></div>
+                <label class="sr-only" for="seek">Playback position</label>
+                <input id="seek" class="slider" type="range" min="0" max="14" step=".005" value="0">
+              </div>
+              <div class="mix">
+                <button type="button" id="loop" class="icon-btn" aria-label="Loop" aria-pressed="true" title="Loop"><span data-icon="loop" aria-hidden="true"></span></button>
+                <label class="sr-only" for="speed">Playback speed</label>
+                <select id="speed" class="speed" title="Playback speed">
+                  <option value=".5">½×</option><option value=".75">¾×</option><option value="1" selected>1×</option>
+                  <option value="1.25">1¼×</option><option value="1.5">1½×</option><option value="2">2×</option>
+                </select>
+                <button type="button" id="mute" class="icon-btn" aria-label="Mute" aria-pressed="false" title="Mute"><span data-icon="volume" aria-hidden="true"></span></button>
+                <label class="sr-only" for="volume">Volume</label>
+                <input id="volume" class="slider volume" type="range" min="0" max="100" value="74" title="Volume">
+              </div>
+            </div>
+          </div>
+          <aside class="sidebar" aria-label="Instrument settings">
+            <div id="panel-listen" class="side-panel repertoire" role="tabpanel" aria-labelledby="tab-listen" tabindex="0">
+              <div class="panel-head"><h2>Repertoire</h2></div>
+              <div class="subsections repertoire-collections" role="group" aria-label="Repertoire collections">
+                <button type="button" id="repertoire-standard" aria-pressed="true">All year</button>
+                <button type="button" id="repertoire-christmas" aria-pressed="false">Christmas</button>
+                <button type="button" id="repertoire-party" aria-label="Christmas party" aria-pressed="false">Party</button>
+              </div>
+              <nav id="repertoire-pagination" class="repertoire-pagination" aria-label="Repertoire pages" hidden>
+                <button type="button" id="repertoire-prev" class="icon-btn" aria-label="Previous pieces" title="Previous pieces"><span data-icon="left" aria-hidden="true"></span></button>
+                <output id="repertoire-range" aria-live="polite"></output>
+                <button type="button" id="repertoire-next" class="icon-btn" aria-label="Next pieces" title="Next pieces"><span data-icon="right" aria-hidden="true"></span></button>
+              </nav>
+              <div id="preset-list" class="preset-list"></div>
+              <div class="piece-details">
+                <p id="piece-description"></p>
+                <dl>
+                  <div><dt>Parts</dt><dd id="piece-parts"></dd></div>
+                  <div><dt>Orbits</dt><dd id="piece-orbits"></dd></div>
+                  <div><dt>Planets</dt><dd id="piece-planets"></dd></div>
+                  <div><dt>Strings</dt><dd id="piece-strings"></dd></div>
+                </dl>
+                <p id="piece-reuse" class="piece-reuse" hidden></p>
+              </div>
+              <button id="edit-score" type="button" class="text-btn">Open score <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="panel-orbits" class="side-panel editor" role="tabpanel" aria-labelledby="tab-orbits" tabindex="0" hidden>
+              <div class="panel-head"><h2>Orbital system</h2><button id="orbit-study" class="text-btn" type="button" title="Load a study with elliptical and driven spiral orbits">Orbit study</button></div>
+              <div id="orbit-editor"></div>
+            </div>
+            <div id="panel-score" class="side-panel editor" role="tabpanel" aria-labelledby="tab-score" tabindex="0" hidden>
+              <div class="panel-head"><h2>Make a score</h2><button id="new-score" class="text-btn" type="button">New score</button></div>
+              <div id="score-editor"></div>
+            </div>
+          </aside>
+        </div>
+        <div class="statusbar">
+          <p id="status" role="status"></p>
+          <span id="now-playing"></span>
+        </div>
+      </section>
+
+      <details id="model" class="methodology">
+        <summary>Model and methodology</summary>
+        <div class="method-columns">
+          <section>
+            <h2>Orbital motion</h2>
+            <p>Each planet is a point mass moving in one plane around a fixed star. The planets and strings exert no forces on one another. In circles and ellipses the simulator advances the mean anomaly at ±<i>n</i>, where <i>n</i> = √(<i>GM</i>/<i>a</i><sup>3</sup>) and solves <i>E</i> − <i>e</i> sin <i>E</i> = <i>M</i>. The star sits at one focus. Distances in the diagram are in astronomical units. One reference year is the period at 1 AU around a solar-mass star. Playback compresses that time to the chosen number of seconds.</p>
+            <p>Spirals are driven. A constant logarithmic radial rate <i>κ</i> gives <i>r</i>(<i>t</i>) = <i>r</i><sub>0</sub> exp(<i>κt</i>), with instantaneous angular speed √(<i>GM</i>/<i>r</i><sup>3</sup>) in astronomical time. In that same time scale the required radial and tangential accelerations beyond gravity are <i>κ</i><sup>2</sup><i>r</i> and <i>κrθ̇</i>/2. The input rate is per playback second at 1× speed. A spiral stops at 0.055 or 8 AU. Star, planet and anchor marker sizes are exaggerated.</p>
+            <p><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/">NASA · Kepler’s laws</a> · <a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf">JPL · Orbital mechanics</a></p>
+          </section>
+          <section>
+            <h2>Crossings and sound</h2>
+            <p>A pluck occurs when a planet crosses the interior of the finite segment between two anchors. Ellipse intersections are analytic. For a spiral, extrema of the projection onto the string normal bracket the crossing times. A tangency or a hit on an anchor stays silent.</p>
+            <p>Strings use a separate acoustic scale in metres per drawn AU. The fundamental is <i>f</i><sub>1</sub> = √(<i>T</i>/<i>μ</i>)/(2<i>L</i>). For a round string, <i>μ</i> is material density times cross-sectional area. Score pitches use twelve-tone equal temperament with A4 at 440 Hz.</p>
+            <p>Where a suitable recording is available, a concert harp or music-box tine is retuned to the crossing’s calculated fundamental. A damped mode layer uses the triangular displacement of an ideal string, so a pluck’s colour depends on where it lands. These modes also supply a fully synthesised voice when a recording is out of range or unavailable. The felt voice softens and damps the harp. Visible vibration is slowed for legibility.</p>
+            <p><a href="https://freepats.zenvoid.org/OrchestralStrings/harp.html">Concert harp · K. Smith and the Versilian Community Sample Library</a> · <a href="https://freesound.org/people/rbnuser/packs/19724/">Music box · rbnuser</a> · both CC0</p>
+            <p><a href="https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance">OpenStax · Standing waves on a string</a></p>
+          </section>
+          <section>
+            <h2>From score to system</h2>
+            <p>The piano roll sets pitch and onset for each pluck. Each note rings according to its string voice. Empty cells set rests. A score can have up to four parts and sixteen bars. In 6/8, tempo counts dotted-quarter beats.</p>
+            <p>The compiler looks for repeating figures and gives them their own circular orbits. Equally spaced planets on one orbit can continue a pattern by taking one another’s place at the loop boundary. A string can sound at two points on a single orbit, or reach across several orbits when all of its crossings call for the same pitch and timbre. Brighter strings in the diagram are used by more than one orbit.</p>
+            <p>Automatic layout compares several candidate systems, favouring reuse and few strings or planets. Exact cyclic canons can share one set of strings. Every accepted layout is checked for the right pitches, parts, voices and onsets, including any extra plucks, across two loops.</p>
+            <p><a href="https://www.loc.gov/item/2021668114/">Beethoven · Ninth Symphony</a> · <a href="https://imslp.org/wiki/Canon_and_Gigue_in_D_major,_P.37_(Pachelbel,_Johann)">Pachelbel · Canon and Gigue</a> · <a href="https://www.jshaw.co.uk/c92">Sakura Sakura · 1888 source and transcription</a></p>
+            <p id="seasonal-score-source" hidden><a></a></p>
+            <p id="seasonal-licence" hidden>Harp arrangement · <a></a></p>
+          </section>
+          <section>
+            <h2>Controls</h2>
+            <p>Space plays or pauses outside a form. On the piano roll, arrow keys move and Enter or Space toggles a note. In Orbits, drag a planet or either anchor of the selected string. The numeric fields provide the same controls. Play and preview activate sound. Playback pauses when the tab is hidden. Dense free-orbit systems slow the playback clock to keep audio scheduling responsive. Open and Save use local JSON files.</p>
+          </section>
+        </div>
+      </details>
+      <noscript><p class="noscript">Enable JavaScript to play and edit the harp.</p></noscript>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
